@@ -18,6 +18,8 @@ DOOMSDAY is a full-stack Security Operations Center (SOC) hackathon prototype co
 - **08 · AI Security Assistant** — Retrieves verified telemetry straight from PostgreSQL without inventing IPs, threats, or metrics. Works out of the box with zero API keys (rule-grounded engine), and optionally upgrades phrasing when `OPENAI_API_KEY` is configured.
 - **09 · Model Analytics** — Displays real measured Scikit-learn metrics (accuracy, precision, recall, F1, false-positive rate, inference latency), confusion matrix heatmap, prediction distribution, dataset provenance, and one-click retraining.
 - **10 · Settings & Rule Engine** — Live editable detection rule thresholds & toggles synced immediately with the running fusion engine, runtime diagnostics, and system audit logs.
+- **Built-in Onboarding Guide (`? GUIDE`)** — Auto-opening field guide for first-time or returning (7+ days) visitors, plus an always-accessible header button with 3 tabs: *How It Works*, searchable *Feature Map (10)*, and *Modes & FAQ*.
+- **Persistent Light & Dark Mode** — Header `Sun / Moon` toggle built in the exact Charcoal, Warm Stone & Industrial Gold palette, syncing ECharts canvases and React Flow topology automatically.
 
 ---
 
