@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+:root {
+  --industrial-yellow: #FFF700;
+  --charcoal-black: #171717;
+  --warm-off-white: #F6F5F2;
+  --concrete-grey: #DDDDDA;
+  --muted-graphite: #51514F;
+  --pure-white: #FFFFFF;
+}
+
+@layer base {
+  * {
+    border-color: var(--concrete-grey);
+  }
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--warm-off-white);
+    color: var(--charcoal-black);
+  }
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Space Grotesk', sans-serif;
+    letter-spacing: -0.02em;
+  }
+  .font-mono-tech {
+    font-family: 'IBM Plex Mono', monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Swiss editorial drafting grid background for subtle technical texture */
+.bg-swiss-grid {
+  background-color: #F6F5F2;
+  background-image:
+    linear-gradient(to right, rgba(23, 23, 23, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(23, 23, 23, 0.045) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.bg-halftone-dark {
+  background-color: #171717;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 0);
+  background-size: 10px 10px;
+}
+
+/* Crisp custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #F6F5F2;
+}
+::-webkit-scrollbar-thumb {
+  background: #51514F;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #171717;
+}
+
+/* React Flow minimal industrial tweaks */
+.react-flow__controls button {
+  background: #FFFFFF !important;
+  color: #171717 !important;
+  border: 1px solid #171717 !important;
+  border-radius: 0 !important;
+}
+.react-flow__controls button:hover {
+  background: #FFF700 !important;
+}
