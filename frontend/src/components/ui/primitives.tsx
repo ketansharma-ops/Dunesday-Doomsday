@@ -4,16 +4,16 @@ import { cva, type VariantProps } from 'class-variance-authority'
 import { cn } from '@/lib/utils'
 
 const buttonVariants = cva(
-  'inline-flex items-center justify-center gap-2 whitespace-nowrap text-xs font-semibold uppercase tracking-wider font-mono-tech transition-colors border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#171717] disabled:pointer-events-none disabled:opacity-45 cursor-pointer select-none',
+  'inline-flex items-center justify-center gap-2 whitespace-nowrap text-xs font-semibold uppercase tracking-wider font-mono-tech transition-colors border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#171716]/40 disabled:pointer-events-none disabled:opacity-45 cursor-pointer select-none',
   {
     variants: {
       variant: {
-        default: 'bg-[#FFF700] text-[#171717] border-[#171717] hover:bg-[#171717] hover:text-[#FFF700]',
-        dark: 'bg-[#171717] text-white border-[#171717] hover:bg-[#FFF700] hover:text-[#171717]',
-        outline: 'bg-[#FFFFFF] text-[#171717] border-[#171717] hover:bg-[#F6F5F2]',
-        ghost: 'bg-transparent text-[#171717] border-transparent hover:bg-[#DDDDDA]/60',
-        danger: 'bg-[#B91C1C] text-white border-[#171717] hover:bg-[#991B1B]',
-        subtle: 'bg-[#F6F5F2] text-[#171717] border-[#DDDDDA] hover:border-[#171717]',
+        default: 'bg-[#F2DC00] text-[#171716] border-[#C9B600] hover:bg-[#171716] hover:text-[#F2DC00] hover:border-[#171716]',
+        dark: 'bg-[#171716] text-white border-[#171716] hover:bg-[#2E2E2B]',
+        outline: 'bg-[#FFFFFF] text-[#171716] border-[#C4C3BC] hover:border-[#171716] hover:bg-[#F8F7F4]',
+        ghost: 'bg-transparent text-[#171716] border-transparent hover:bg-[#E7E6DF]',
+        danger: 'bg-[#A62626] text-white border-[#8E1F1F] hover:bg-[#8E1F1F]',
+        subtle: 'bg-[#F8F7F4] text-[#171716] border-[#D7D6CF] hover:border-[#171716]',
       },
       size: {
         sm: 'h-7 px-2.5 text-[11px]',
@@ -51,7 +51,7 @@ export function Panel({
   children: React.ReactNode
 }) {
   return (
-    <div className={cn('bg-[#FFFFFF] border border-[#171717]', className)}>
+    <div className={cn('bg-[#FFFFFF] border border-[#D7D6CF] shadow-panel', className)}>
       {children}
     </div>
   )
@@ -74,7 +74,9 @@ export function PanelHeader({
     <div
       className={cn(
         'flex items-center justify-between gap-3 px-4 py-2.5 border-b',
-        dark ? 'bg-[#171717] text-white border-[#171717]' : 'bg-[#F6F5F2] text-[#171717] border-[#171717]'
+        dark
+          ? 'bg-[#171716] text-white border-[#171716]'
+          : 'bg-[#F8F7F4] text-[#171716] border-[#D7D6CF]'
       )}
     >
       <div className="flex items-center gap-2.5 min-w-0">
@@ -83,8 +85,8 @@ export function PanelHeader({
             className={cn(
               'font-mono-tech text-[10px] font-bold px-1.5 py-0.5 border shrink-0',
               dark
-                ? 'bg-[#FFF700] text-[#171717] border-[#FFF700]'
-                : 'bg-[#171717] text-[#FFF700] border-[#171717]'
+                ? 'bg-[#232321] text-[#F2DC00] border-[#F2DC00]/70'
+                : 'bg-[#171716] text-[#F2DC00] border-[#171716]'
             )}
           >
             {index}
@@ -93,7 +95,7 @@ export function PanelHeader({
         <div className="min-w-0">
           <h3 className="text-xs font-bold uppercase tracking-wider truncate font-display">{title}</h3>
           {subtitle && (
-            <p className={cn('text-[10px] font-mono-tech truncate', dark ? 'text-[#DDDDDA]' : 'text-[#51514F]')}>
+            <p className={cn('text-[10px] font-mono-tech truncate', dark ? 'text-[#C8C7C0]' : 'text-[#6A6A63]')}>
               {subtitle}
             </p>
           )}
@@ -116,20 +118,20 @@ export function SectionHeader({
   actions?: React.ReactNode
 }) {
   return (
-    <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-4 mb-5 border-b-2 border-[#171717]">
+    <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-4 mb-5 border-b border-[#C4C3BC]">
       <div>
-        <div className="flex items-center gap-2 mb-1">
-          <span className="font-mono-tech text-[11px] font-bold bg-[#FFF700] text-[#171717] px-2 py-0.5 border border-[#171717]">
+        <div className="flex items-center gap-2 mb-1.5">
+          <span className="font-mono-tech text-[10px] font-bold bg-[#171716] text-[#F2DC00] px-2 py-0.5">
             SEC {index}
           </span>
-          <span className="font-mono-tech text-[11px] uppercase tracking-widest text-[#51514F]">
+          <span className="font-mono-tech text-[10px] uppercase tracking-widest text-[#787770]">
             DOOMSDAY // SOC COMMAND
           </span>
         </div>
-        <h1 className="text-2xl md:text-3xl font-bold uppercase tracking-tight text-[#171717] font-display leading-none">
+        <h1 className="text-2xl md:text-3xl font-bold uppercase tracking-tight text-[#171716] font-display leading-none">
           {title}
         </h1>
-        <p className="text-xs text-[#51514F] mt-1.5 max-w-2xl">{subtitle}</p>
+        <p className="text-xs text-[#5B5B56] mt-1.5 max-w-2xl">{subtitle}</p>
       </div>
       {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
     </div>
@@ -165,10 +167,10 @@ export function EmptyState({
   action?: React.ReactNode
 }) {
   return (
-    <div className="flex flex-col items-center justify-center text-center py-10 px-6 border border-dashed border-[#51514F] bg-[#F6F5F2]">
-      <div className="font-mono-tech text-[10px] uppercase tracking-widest text-[#51514F] mb-1">NO DATA RECORDED</div>
-      <div className="font-display font-bold text-sm uppercase text-[#171717]">{title}</div>
-      <p className="text-xs text-[#51514F] mt-1 max-w-md">{description}</p>
+    <div className="flex flex-col items-center justify-center text-center py-10 px-6 border border-dashed border-[#C4C3BC] bg-[#F8F7F4]">
+      <div className="font-mono-tech text-[10px] uppercase tracking-widest text-[#787770] mb-1">NO DATA RECORDED</div>
+      <div className="font-display font-bold text-sm uppercase text-[#171716]">{title}</div>
+      <p className="text-xs text-[#5B5B56] mt-1 max-w-md">{description}</p>
       {action && <div className="mt-4">{action}</div>}
     </div>
   )
@@ -179,7 +181,7 @@ export const Input = React.forwardRef<HTMLInputElement, React.InputHTMLAttribute
     <input
       ref={ref}
       className={cn(
-        'h-9 px-3 bg-[#FFFFFF] border border-[#171717] text-xs text-[#171717] placeholder:text-[#51514F] focus:outline-none focus:bg-[#FFF700]/15 font-mono-tech',
+        'h-9 px-3 bg-[#FFFFFF] border border-[#C4C3BC] text-xs text-[#171716] placeholder:text-[#787770] focus:outline-none focus:border-[#171716] focus:ring-1 focus:ring-[#171716]/20 font-mono-tech',
         className
       )}
       {...props}
@@ -196,7 +198,7 @@ export function SelectNative({
   return (
     <select
       className={cn(
-        'h-9 px-2.5 bg-[#FFFFFF] border border-[#171717] text-xs text-[#171717] font-mono-tech focus:outline-none cursor-pointer',
+        'h-9 px-2.5 bg-[#FFFFFF] border border-[#C4C3BC] text-xs text-[#171716] font-mono-tech focus:outline-none focus:border-[#171716] cursor-pointer',
         className
       )}
       {...props}

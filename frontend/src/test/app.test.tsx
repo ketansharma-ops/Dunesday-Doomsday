@@ -31,8 +31,8 @@ describe('DOOMSDAY frontend utilities', () => {
 
   it('maps severity tokens deterministically', () => {
     expect(severityStyle('critical').label).toBe('CRITICAL')
-    expect(severityStyle('isolated').bg).toContain('#171717')
-    expect(severityStyle('low').bg).toContain('#FFF700')
+    expect(severityStyle('isolated').bg).toContain('#171716')
+    expect(severityStyle('low').bg).toContain('#FAF5C2')
     expect(severityStyle('normal').label).toBe('NORMAL')
   })
 

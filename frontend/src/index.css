@@ -1,12 +1,30 @@
 @import "tailwindcss";
 
 :root {
-  --industrial-yellow: #FFF700;
-  --charcoal-black: #171717;
-  --warm-off-white: #F6F5F2;
-  --concrete-grey: #DDDDDA;
-  --muted-graphite: #51514F;
+  /* Refined DOOMSDAY Industrial Palette — high clarity, zero harsh glare */
+  --industrial-yellow: #F2DC00;
+  --industrial-yellow-bright: #FFF700;
+  --industrial-yellow-soft: #FAF5C2;
+  --charcoal-black: #171716;
+  --charcoal-elevated: #232321;
+  --warm-off-white: #F3F2EE;
+  --surface-white: #FFFFFF;
+  --surface-subtle: #F8F7F4;
+  --concrete-grey: #D7D6CF;
+  --concrete-strong: #B8B7AF;
+  --muted-graphite: #5B5B56;
+  --muted-subtle: #787770;
   --pure-white: #FFFFFF;
+
+  /* Muted Enterprise Semantic Accents */
+  --sev-critical: #A62626;
+  --sev-critical-soft: #FBEAEA;
+  --sev-high: #B54708;
+  --sev-high-soft: #FEF0E6;
+  --sev-medium: #9A6700;
+  --sev-medium-soft: #FCF4D9;
+  --sev-ok: #1F6E43;
+  --sev-ok-soft: #E9F4EE;
 }
 
 @layer base {
@@ -33,43 +51,52 @@
   }
 }
 
-/* Swiss editorial drafting grid background for subtle technical texture */
+/* Soft Swiss editorial drafting grid — subtle enough to never compete with data */
 .bg-swiss-grid {
-  background-color: #F6F5F2;
+  background-color: var(--warm-off-white);
   background-image:
-    linear-gradient(to right, rgba(23, 23, 23, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(23, 23, 23, 0.045) 1px, transparent 1px);
+    linear-gradient(to right, rgba(23, 23, 22, 0.024) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(23, 23, 22, 0.024) 1px, transparent 1px);
   background-size: 32px 32px;
 }
 
 .bg-halftone-dark {
-  background-color: #171717;
-  background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 0);
-  background-size: 10px 10px;
+  background-color: #141413;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 0);
+  background-size: 12px 12px;
 }
 
-/* Crisp custom scrollbars */
+/* Subtle architectural card elevation */
+.shadow-panel {
+  box-shadow: 0 1px 2px rgba(23, 23, 22, 0.045);
+}
+
+/* Refined scrollbars */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #F6F5F2;
+  background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: #51514F;
+  background: #C4C3BC;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #171717;
+  background: #5B5B56;
 }
 
 /* React Flow minimal industrial tweaks */
+.react-flow__controls {
+  box-shadow: 0 1px 3px rgba(23, 23, 22, 0.08) !important;
+}
 .react-flow__controls button {
   background: #FFFFFF !important;
-  color: #171717 !important;
-  border: 1px solid #171717 !important;
+  color: #171716 !important;
+  border: 1px solid #D7D6CF !important;
   border-radius: 0 !important;
 }
 .react-flow__controls button:hover {
-  background: #FFF700 !important;
+  background: #FAF5C2 !important;
+  border-color: #171716 !important;
 }

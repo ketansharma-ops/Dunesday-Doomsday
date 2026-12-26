@@ -77,21 +77,21 @@ export function AppShell() {
       {/* Persistent Left Industrial Sidebar */}
       <aside
         className={cn(
-          'fixed lg:static inset-y-0 left-0 z-40 w-[238px] shrink-0 flex flex-col bg-[#171717] text-white border-r border-[#171717] transition-transform duration-150',
+          'fixed lg:static inset-y-0 left-0 z-40 w-[238px] shrink-0 flex flex-col bg-[#161614] text-white border-r border-[#262624] transition-transform duration-150',
           sidebarOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'
         )}
       >
         {/* Brand lockup */}
-        <div className="h-14 px-4 flex items-center justify-between border-b border-[#51514F]/60">
+        <div className="h-14 px-4 flex items-center justify-between border-b border-[#2A2A27]">
           <div className="flex items-center gap-2.5">
-            <div className="w-7 h-7 bg-[#FFF700] text-[#171717] flex items-center justify-center font-display font-bold text-sm border border-[#FFF700]">
+            <div className="w-7 h-7 bg-[#F2DC00] text-[#161614] flex items-center justify-center font-display font-bold text-sm">
               D
             </div>
             <div>
               <div className="font-display font-bold text-sm tracking-wider leading-none text-white">
                 DOOMSDAY
               </div>
-              <div className="font-mono-tech text-[9px] text-[#FFF700] tracking-widest mt-0.5">
+              <div className="font-mono-tech text-[9px] text-[#B8B6A8] tracking-widest mt-0.5">
                 SOC // v1.0
               </div>
             </div>
@@ -115,10 +115,10 @@ export function AppShell() {
               onClick={() => setSidebarOpen(false)}
               className={({ isActive }) =>
                 cn(
-                  'group flex items-center gap-2.5 px-2.5 py-2 text-xs font-medium border transition-colors',
+                  'group flex items-center gap-2.5 px-2.5 py-2 text-xs font-medium border-l-[3px] transition-colors',
                   isActive
-                    ? 'bg-[#FFF700] text-[#171717] border-[#FFF700] font-bold'
-                    : 'text-[#DDDDDA] border-transparent hover:bg-[#51514F]/30 hover:text-white'
+                    ? 'bg-[#252522] text-white border-l-[#F2DC00] font-semibold'
+                    : 'text-[#B8B7AF] border-l-transparent hover:bg-[#20201E] hover:text-white'
                 )
               }
             >
@@ -127,12 +127,12 @@ export function AppShell() {
                   <span
                     className={cn(
                       'font-mono-tech text-[10px] w-5 shrink-0',
-                      isActive ? 'text-[#171717] font-bold' : 'text-[#51514F] group-hover:text-[#FFF700]'
+                      isActive ? 'text-[#F2DC00] font-bold' : 'text-[#6A6A63] group-hover:text-[#B8B7AF]'
                     )}
                   >
                     {num}
                   </span>
-                  <Icon className="w-3.5 h-3.5 shrink-0" />
+                  <Icon className={cn('w-3.5 h-3.5 shrink-0', isActive ? 'text-[#F2DC00]' : 'text-[#8F8E86] group-hover:text-white')} />
                   <span className="truncate uppercase tracking-wide font-display text-[11px]">{label}</span>
                 </>
               )}
@@ -141,20 +141,20 @@ export function AppShell() {
         </nav>
 
         {/* Bottom system telemetry summary */}
-        <div className="p-3 border-t border-[#51514F]/60 bg-halftone-dark space-y-1.5 font-mono-tech text-[10px]">
-          <div className="flex items-center justify-between text-[#DDDDDA]">
+        <div className="p-3 border-t border-[#2A2A27] bg-halftone-dark space-y-1.5 font-mono-tech text-[10px]">
+          <div className="flex items-center justify-between text-[#B8B7AF]">
             <span>ENGINE</span>
-            <span className={status?.ml_engine_loaded ? 'text-[#FFF700]' : 'text-[#DDDDDA]'}>
-              {status ? `${status.models_trained}/${status.models_total} ML` : 'CONNECTING'}
+            <span className={status?.ml_engine_loaded ? 'text-[#F2DC00]' : 'text-[#B8B7AF]'}>
+              {status ? `${status.models_trained}/${status.models_total} ML` : 'SYNCING'}
             </span>
           </div>
-          <div className="flex items-center justify-between text-[#DDDDDA]">
+          <div className="flex items-center justify-between text-[#B8B7AF]">
             <span>DATABASE</span>
-            <span className="uppercase">{status?.database_dialect || '—'}</span>
+            <span className="uppercase text-[#E5E4DD]">{status?.database_dialect || '—'}</span>
           </div>
-          <div className="flex items-center justify-between text-[#DDDDDA]">
+          <div className="flex items-center justify-between text-[#B8B7AF]">
             <span>WS STREAM</span>
-            <span className={wsConnected ? 'text-[#FFF700]' : 'text-[#B91C1C]'}>
+            <span className={wsConnected ? 'text-[#5DBB87]' : 'text-[#E06C6C]'}>
               {wsConnected ? 'LIVE' : 'RETRY'}
             </span>
           </div>
@@ -164,19 +164,19 @@ export function AppShell() {
       {/* Main Content Area */}
       <div className="flex-1 flex flex-col min-w-0 overflow-hidden">
         {/* Global Application Header */}
-        <header className="h-14 shrink-0 bg-[#FFFFFF] border-b border-[#171717] px-4 flex items-center justify-between gap-3">
+        <header className="h-14 shrink-0 bg-[#FFFFFF] border-b border-[#D7D6CF] px-4 flex items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
             <button
-              className="lg:hidden p-1.5 border border-[#171717] hover:bg-[#FFF700]"
+              className="lg:hidden p-1.5 border border-[#C4C3BC] hover:border-[#171716]"
               onClick={() => setSidebarOpen(true)}
               aria-label="Open navigation"
             >
               <Menu className="w-4 h-4" />
             </button>
             <div className="hidden sm:flex items-center gap-2 font-mono-tech text-[11px] min-w-0">
-              <span className="font-bold tracking-widest text-[#171717] shrink-0">DOOMSDAY</span>
-              <span className="text-[#51514F] hidden xl:inline shrink-0">//</span>
-              <span className="text-[#51514F] truncate hidden xl:inline">
+              <span className="font-bold tracking-widest text-[#171716] shrink-0">DOOMSDAY</span>
+              <span className="text-[#B8B7AF] hidden xl:inline shrink-0">//</span>
+              <span className="text-[#6A6A63] truncate hidden xl:inline">
                 SEE THE THREAT. UNDERSTAND THE ATTACK. CONTAIN THE DAMAGE.
               </span>
             </div>
@@ -186,12 +186,12 @@ export function AppShell() {
             {/* Active Mode Badge */}
             <div
               className={cn(
-                'flex items-center gap-1.5 px-2.5 py-1 border border-[#171717] font-mono-tech text-[10px] font-bold uppercase',
+                'flex items-center gap-1.5 px-2.5 py-1 border font-mono-tech text-[10px] font-bold uppercase',
                 modeLabel === 'LIVE'
-                  ? 'bg-[#B91C1C] text-white'
+                  ? 'bg-[#FBEAEA] text-[#8F1D1D] border-[#E2B4B4]'
                   : modeLabel === 'SIMULATION'
-                    ? 'bg-[#FFF700] text-[#171717]'
-                    : 'bg-[#F6F5F2] text-[#171717]'
+                    ? 'bg-[#FAF5C2] text-[#4D4500] border-[#DCD276]'
+                    : 'bg-[#F8F7F4] text-[#5B5B56] border-[#D7D6CF]'
               )}
             >
               <Radio className="w-3 h-3" />
@@ -199,15 +199,15 @@ export function AppShell() {
             </div>
 
             {/* System Health */}
-            <div className="hidden sm:flex items-center gap-1.5 px-2.5 py-1 border border-[#171717] bg-[#F6F5F2] font-mono-tech text-[10px] font-semibold">
-              <span className={cn('w-2 h-2', healthOk ? 'bg-[#15803D]' : statusLoading ? 'bg-[#B45309]' : 'bg-[#B91C1C]')} />
+            <div className="hidden sm:flex items-center gap-1.5 px-2.5 py-1 border border-[#D7D6CF] bg-[#F8F7F4] font-mono-tech text-[10px] font-semibold text-[#3F3F3B]">
+              <span className={cn('w-2 h-2 rounded-full', healthOk ? 'bg-[#1F6E43]' : statusLoading ? 'bg-[#9A6700]' : 'bg-[#A62626]')} />
               <span>{healthOk ? 'API OK' : statusLoading ? 'SYNCING' : 'OFFLINE'}</span>
             </div>
 
             {/* How It Works / Help Guide trigger */}
             <button
               onClick={() => setHelpOpen(true)}
-              className="h-8 px-2.5 border border-[#171717] bg-[#FFF700] hover:bg-[#171717] hover:text-[#FFF700] text-[#171717] flex items-center gap-1.5 font-mono-tech text-[10px] font-bold uppercase cursor-pointer transition-colors"
+              className="h-8 px-2.5 border border-[#171716] bg-[#FFFFFF] hover:bg-[#FAF5C2] text-[#171716] flex items-center gap-1.5 font-mono-tech text-[10px] font-bold uppercase cursor-pointer transition-colors"
               aria-label="How this website works"
               title="How DOOMSDAY works — Feature Guide & FAQ"
             >
@@ -219,38 +219,38 @@ export function AppShell() {
             <div className="relative">
               <button
                 onClick={() => setNotifOpen((v) => !v)}
-                className="relative h-8 w-8 border border-[#171717] bg-[#FFFFFF] hover:bg-[#FFF700] flex items-center justify-center cursor-pointer"
+                className="relative h-8 w-8 border border-[#C4C3BC] bg-[#FFFFFF] hover:border-[#171716] hover:bg-[#F8F7F4] flex items-center justify-center cursor-pointer transition-colors"
                 aria-label="Notifications"
               >
-                <Bell className="w-3.5 h-3.5" />
+                <Bell className="w-3.5 h-3.5 text-[#171716]" />
                 {notifications.length > 0 && (
-                  <span className="absolute -top-1 -right-1 bg-[#B91C1C] text-white font-mono-tech text-[9px] font-bold px-1 leading-tight border border-[#171717]">
+                  <span className="absolute -top-1 -right-1 bg-[#A62626] text-white font-mono-tech text-[9px] font-bold px-1 leading-tight">
                     {notifications.length}
                   </span>
                 )}
               </button>
 
               {notifOpen && (
-                <div className="absolute right-0 mt-1.5 w-80 bg-[#FFFFFF] border-2 border-[#171717] z-50">
-                  <div className="flex items-center justify-between px-3 py-2 bg-[#171717] text-white font-mono-tech text-[10px]">
+                <div className="absolute right-0 mt-1.5 w-80 bg-[#FFFFFF] border border-[#171716] shadow-lg z-50">
+                  <div className="flex items-center justify-between px-3 py-2 bg-[#171716] text-white font-mono-tech text-[10px]">
                     <span className="font-bold">LIVE ALERTS ({notifications.length})</span>
-                    <button onClick={clearNotifications} className="text-[#FFF700] hover:underline cursor-pointer">
+                    <button onClick={clearNotifications} className="text-[#F2DC00] hover:underline cursor-pointer">
                       CLEAR
                     </button>
                   </div>
-                  <div className="max-h-72 overflow-y-auto divide-y divide-[#DDDDDA]">
+                  <div className="max-h-72 overflow-y-auto divide-y divide-[#E7E6DF]">
                     {notifications.length === 0 ? (
-                      <div className="p-4 text-xs text-[#51514F] font-mono-tech text-center">
+                      <div className="p-4 text-xs text-[#6A6A63] font-mono-tech text-center">
                         No live alerts received in this session.
                       </div>
                     ) : (
                       notifications.map((n) => (
-                        <div key={n.id} className="p-2.5 hover:bg-[#F6F5F2]">
+                        <div key={n.id} className="p-2.5 hover:bg-[#F8F7F4]">
                           <div className="flex items-center justify-between text-[10px] font-mono-tech">
-                            <span className="font-bold text-[#171717] truncate">{n.title}</span>
-                            <span className="text-[#51514F] shrink-0 ml-2">{n.timestamp}</span>
+                            <span className="font-bold text-[#171716] truncate">{n.title}</span>
+                            <span className="text-[#787770] shrink-0 ml-2">{n.timestamp}</span>
                           </div>
-                          <div className="text-[11px] text-[#51514F] mt-0.5 truncate">{n.detail}</div>
+                          <div className="text-[11px] text-[#5B5B56] mt-0.5 truncate">{n.detail}</div>
                         </div>
                       ))
                     )}
@@ -260,11 +260,11 @@ export function AppShell() {
             </div>
 
             {/* Analyst Role Badge */}
-            <div className="hidden md:flex items-center gap-2 pl-2 border-l border-[#DDDDDA] font-mono-tech text-[10px]">
-              <div className="w-6 h-6 bg-[#171717] text-[#FFF700] font-bold flex items-center justify-center">
+            <div className="hidden md:flex items-center gap-2 pl-2 border-l border-[#D7D6CF] font-mono-tech text-[10px]">
+              <div className="w-6 h-6 bg-[#171716] text-[#F2DC00] font-bold flex items-center justify-center">
                 SA
               </div>
-              <span className="font-semibold text-[#171717]">SOC-ADMIN</span>
+              <span className="font-semibold text-[#3F3F3B]">SOC-ADMIN</span>
             </div>
           </div>
         </header>

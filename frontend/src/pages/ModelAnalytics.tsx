@@ -23,7 +23,7 @@ function ConfusionHeatmap({ cm }: { cm: { labels: string[]; matrix: number[][] }
       grid: { top: 20, right: 20, bottom: 52, left: 108 },
       tooltip: {
         position: 'top',
-        backgroundColor: '#171717',
+        backgroundColor: '#171716',
         textStyle: { color: '#fff', fontFamily: 'IBM Plex Mono', fontSize: 11 },
         formatter: (p: unknown) => {
           const item = p as { data: [number, number, number] }
@@ -33,25 +33,25 @@ function ConfusionHeatmap({ cm }: { cm: { labels: string[]; matrix: number[][] }
       xAxis: {
         type: 'category',
         data: cm.labels,
-        axisLabel: { fontFamily: 'IBM Plex Mono', fontSize: 9, rotate: 20, color: '#171717' },
+        axisLabel: { fontFamily: 'IBM Plex Mono', fontSize: 9, rotate: 20, color: '#171716' },
       },
       yAxis: {
         type: 'category',
         data: cm.labels,
-        axisLabel: { fontFamily: 'IBM Plex Mono', fontSize: 9, color: '#171717' },
+        axisLabel: { fontFamily: 'IBM Plex Mono', fontSize: 9, color: '#171716' },
       },
       visualMap: {
         min: 0,
         max: maxVal,
         show: false,
-        inRange: { color: ['#F6F5F2', '#FFF700', '#171717'] },
+        inRange: { color: ['#F8F7F4', '#E8D458', '#171716'] },
       },
       series: [
         {
           type: 'heatmap',
           data,
           label: { show: true, fontFamily: 'IBM Plex Mono', fontSize: 10, fontWeight: 'bold' },
-          itemStyle: { borderColor: '#171717', borderWidth: 1 },
+          itemStyle: { borderColor: '#D7D6CF', borderWidth: 1 },
         },
       ],
     }
@@ -97,7 +97,7 @@ export default function ModelAnalytics() {
       />
 
       {msg && (
-        <div className="p-3 bg-[#FFF700] border border-[#171717] font-mono-tech text-xs font-bold">{msg}</div>
+        <div className="p-3 bg-[#FAF5C2] border border-[#DCD276] text-[#3F3800] font-mono-tech text-xs font-bold">{msg}</div>
       )}
 
       {!models?.length ? (
@@ -114,13 +114,13 @@ export default function ModelAnalytics() {
                   subtitle={`${m.model_type} // Dataset: ${m.dataset_name || 'untrained'} (${m.dataset_samples || 0} rows)`}
                   dark
                   right={
-                    <Badge className={m.status === 'trained' ? 'bg-[#FFF700] text-[#171717] border-[#FFF700]' : 'bg-[#51514F] text-white border-white'}>
+                    <Badge className={m.status === 'trained' ? 'bg-[#F2DC00] text-[#171716] border-[#C9B600]' : 'bg-[#64635D] text-white border-white'}>
                       {m.status.toUpperCase()}
                     </Badge>
                   }
                 />
                 {!met ? (
-                  <div className="p-5 font-mono-tech text-xs text-[#51514F]">Model not yet evaluated. Click Retrain Models.</div>
+                  <div className="p-5 font-mono-tech text-xs text-[#64635D]">Model not yet evaluated. Click Retrain Models.</div>
                 ) : (
                   <div className="p-4 space-y-4">
                     <div className="grid grid-cols-2 md:grid-cols-6 gap-2.5 font-mono-tech">
@@ -132,37 +132,37 @@ export default function ModelAnalytics() {
                         { l: 'FALSE POS RATE', v: met.false_positive_rate !== null ? `${(met.false_positive_rate * 100).toFixed(2)}%` : '—' },
                         { l: 'AVG LATENCY', v: met.avg_latency_ms !== null ? `${met.avg_latency_ms.toFixed(4)} ms` : '—' },
                       ].map((k) => (
-                        <div key={k.l} className="p-2.5 border border-[#171717] bg-[#F6F5F2]">
-                          <div className="text-[9px] text-[#51514F] font-semibold">{k.l}</div>
-                          <div className="font-display text-lg font-bold text-[#171717] mt-0.5">{k.v}</div>
+                        <div key={k.l} className="p-2.5 border border-[#D7D6CF] bg-[#F8F7F4]">
+                          <div className="text-[9px] text-[#64635D] font-semibold">{k.l}</div>
+                          <div className="font-display text-lg font-bold text-[#171716] mt-0.5">{k.v}</div>
                         </div>
                       ))}
                     </div>
 
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
                       {met.confusion_matrix && (
-                        <div className="border border-[#171717] p-3 bg-white">
-                          <div className="font-mono-tech text-[10px] font-bold uppercase text-[#51514F] mb-1">
+                        <div className="border border-[#D7D6CF] p-3 bg-white">
+                          <div className="font-mono-tech text-[10px] font-bold uppercase text-[#64635D] mb-1">
                             CONFUSION MATRIX (HOLDOUT SPLIT)
                           </div>
                           <ConfusionHeatmap cm={met.confusion_matrix} />
                         </div>
                       )}
-                      <div className="border border-[#171717] p-3 bg-white flex flex-col justify-between space-y-3">
+                      <div className="border border-[#D7D6CF] p-3 bg-white flex flex-col justify-between space-y-3">
                         <div>
-                          <div className="font-mono-tech text-[10px] font-bold uppercase text-[#51514F] mb-2">
+                          <div className="font-mono-tech text-[10px] font-bold uppercase text-[#64635D] mb-2">
                             PREDICTION DISTRIBUTION
                           </div>
                           <div className="space-y-1.5 font-mono-tech text-[11px]">
                             {Object.entries(met.classification_dist || {}).map(([cls, count]) => (
-                              <div key={cls} className="flex justify-between border-b border-[#DDDDDA] py-1">
+                              <div key={cls} className="flex justify-between border-b border-[#E5E4DD] py-1">
                                 <span>{cls}</span>
                                 <span className="font-bold">{count} flows</span>
                               </div>
                             ))}
                           </div>
                         </div>
-                        <div className="p-2.5 bg-[#F6F5F2] border border-[#DDDDDA] font-mono-tech text-[10px] text-[#51514F]">
+                        <div className="p-2.5 bg-[#F8F7F4] border border-[#E5E4DD] font-mono-tech text-[10px] text-[#64635D]">
                           <div><strong>NOTES:</strong> {met.notes}</div>
                           <div className="mt-1"><strong>TRAINED:</strong> {formatDateTime(m.trained_at)} // <strong>FEATURES:</strong> {m.feature_names.length}</div>
                         </div>
