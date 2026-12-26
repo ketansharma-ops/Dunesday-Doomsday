@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { NavLink, Outlet } from 'react-router-dom'
 import { useQuery } from '@tanstack/react-query'
 import {
@@ -7,6 +7,7 @@ import {
   Bot,
   Cpu,
   FlaskConical,
+  HelpCircle,
   LayoutDashboard,
   Menu,
   Network,
@@ -18,6 +19,8 @@ import {
   X,
 } from 'lucide-react'
 import { apiFetch } from '@/lib/api'
+import { recordOnboardingDismiss, shouldShowOnboarding } from '@/lib/onboarding'
+import { HelpGuideModal } from '@/components/layout/HelpGuideModal'
 import { useAppStore } from '@/store/useAppStore'
 import { useLiveStream } from '@/hooks/useLiveStream'
 import { cn } from '@/lib/utils'
@@ -40,6 +43,13 @@ export function AppShell() {
   useLiveStream()
   const [sidebarOpen, setSidebarOpen] = useState(false)
   const [notifOpen, setNotifOpen] = useState(false)
+  const [helpOpen, setHelpOpen] = useState(false)
+
+  useEffect(() => {
+    if (shouldShowOnboarding(window.localStorage)) {
+      setHelpOpen(true)
+    }
+  }, [])
   const wsConnected = useAppStore((s) => s.wsConnected)
   const notifications = useAppStore((s) => s.notifications)
   const clearNotifications = useAppStore((s) => s.clearNotifications)
@@ -194,6 +204,17 @@ export function AppShell() {
               <span>{healthOk ? 'API OK' : statusLoading ? 'SYNCING' : 'OFFLINE'}</span>
             </div>
 
+            {/* How It Works / Help Guide trigger */}
+            <button
+              onClick={() => setHelpOpen(true)}
+              className="h-8 px-2.5 border border-[#171717] bg-[#FFF700] hover:bg-[#171717] hover:text-[#FFF700] text-[#171717] flex items-center gap-1.5 font-mono-tech text-[10px] font-bold uppercase cursor-pointer transition-colors"
+              aria-label="How this website works"
+              title="How DOOMSDAY works — Feature Guide & FAQ"
+            >
+              <HelpCircle className="w-3.5 h-3.5 shrink-0" />
+              <span className="hidden sm:inline">GUIDE</span>
+            </button>
+
             {/* Notifications popover */}
             <div className="relative">
               <button
@@ -253,6 +274,13 @@ export function AppShell() {
           <Outlet />
         </main>
       </div>
+
+      {/* Onboarding & Help Guide Pop-up */}
+      <HelpGuideModal
+        open={helpOpen}
+        onOpenChange={setHelpOpen}
+        onDismissRemember={(dontAutoShow) => recordOnboardingDismiss(window.localStorage, dontAutoShow)}
+      />
     </div>
   )
 }
