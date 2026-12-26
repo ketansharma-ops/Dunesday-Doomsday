@@ -88,7 +88,7 @@ export default function Assistant() {
                 key={q}
                 onClick={() => submitQuery(q)}
                 disabled={askMut.isPending}
-                className="w-full text-left p-2.5 border border-[#232E42] bg-[#182030] hover:bg-[#22D3EE] text-xs font-medium cursor-pointer transition-colors"
+                className="w-full text-left p-2.5 border border-[#D7D6CF] bg-[#F8F7F4] hover:bg-[#F2DC00] text-xs font-medium cursor-pointer transition-colors"
               >
                 {q}
               </button>
@@ -99,30 +99,30 @@ export default function Assistant() {
         {/* Conversation Console */}
         <Panel className="lg:col-span-3 flex flex-col h-[580px]">
           <PanelHeader index="AI" title="Verified Telemetry Console" subtitle="Evidence cards attached to every response" />
-          <div className="flex-1 overflow-y-auto p-4 space-y-3 bg-[#182030]">
+          <div className="flex-1 overflow-y-auto p-4 space-y-3 bg-[#F8F7F4]">
             {messages.map((m, idx) => (
               <div key={idx} className={`flex ${m.role === 'user' ? 'justify-end' : 'justify-start'}`}>
                 <div
-                  className={`max-w-[85%] p-3.5 border border-[#232E42] ${
-                    m.role === 'user' ? 'bg-[#0D1119] text-white' : 'bg-[#121824] text-[#E8EDF5]'
+                  className={`max-w-[85%] p-3.5 border border-[#D7D6CF] ${
+                    m.role === 'user' ? 'bg-[#171716] text-white' : 'bg-white text-[#171716]'
                   }`}
                 >
                   <div className="flex items-center gap-2 mb-1 font-mono-tech text-[9px] uppercase">
                     {m.role === 'assistant' && <Bot className="w-3 h-3" />}
                     <span className="font-bold">{m.role === 'user' ? 'ANALYST' : 'DOOMSDAY ASSISTANT'}</span>
                     {m.engine && (
-                      <Badge className="bg-[#0E2C36] text-[#67E8F9] border-[#1B5364] py-0 text-[8px]">
+                      <Badge className="bg-[#FAF5C2] text-[#4D4500] border-[#DCD276] py-0 text-[8px]">
                         {m.engine.toUpperCase()}
                       </Badge>
                     )}
                   </div>
                   <div className="text-xs whitespace-pre-line leading-relaxed">{m.text}</div>
                   {m.evidence && m.evidence.length > 0 && (
-                    <div className="mt-2.5 pt-2 border-t border-[#232E42] space-y-1">
-                      <div className="font-mono-tech text-[9px] font-bold text-[#97A4B9]">
+                    <div className="mt-2.5 pt-2 border-t border-[#E5E4DD] space-y-1">
+                      <div className="font-mono-tech text-[9px] font-bold text-[#64635D]">
                         VERIFIED EVIDENCE ({m.evidence.length})
                       </div>
-                      <pre className="p-2 bg-[#182030] border border-[#232E42] font-mono-tech text-[10px] overflow-x-auto max-h-40">
+                      <pre className="p-2 bg-[#F8F7F4] border border-[#E5E4DD] font-mono-tech text-[10px] overflow-x-auto max-h-40">
                         {JSON.stringify(m.evidence, null, 2)}
                       </pre>
                     </div>
@@ -131,7 +131,7 @@ export default function Assistant() {
               </div>
             ))}
             {askMut.isPending && (
-              <div className="font-mono-tech text-xs text-[#97A4B9]">Querying backend evidence...</div>
+              <div className="font-mono-tech text-xs text-[#64635D]">Querying backend evidence...</div>
             )}
           </div>
           <form
@@ -139,7 +139,7 @@ export default function Assistant() {
               e.preventDefault()
               submitQuery(input)
             }}
-            className="p-3 bg-[#121824] border-t border-[#232E42] flex gap-2"
+            className="p-3 bg-white border-t border-[#D7D6CF] flex gap-2"
           >
             <Input
               value={input}

@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom'
 import { ArrowRight, Play, RefreshCw, ShieldAlert } from 'lucide-react'
 import { apiFetch } from '@/lib/api'
 import { formatBytes, formatTime, severityStyle } from '@/lib/utils'
+import { useAppStore } from '@/store/useAppStore'
 import { EChartBox } from '@/components/charts/EChartBox'
 import { Badge, Button, EmptyState, Panel, PanelHeader, SectionHeader, SelectNative } from '@/components/ui/primitives'
 import type { OverviewData } from '@/types/api'
@@ -24,6 +25,7 @@ interface ThreatStats {
 
 export default function Overview() {
   const queryClient = useQueryClient()
+  const isDark = useAppStore((s) => s.theme === 'dark')
   const [range, setRange] = useState('all')
   const [severity, setSeverity] = useState('all')
 
@@ -61,21 +63,24 @@ export default function Overview() {
 
   const trafficOption = useMemo<EChartsOption>(() => {
     const tl = traffic?.timeline || []
+    const axisInk = isDark ? '#A5A49B' : '#51514F'
+    const splitCol = isDark ? '#2E2E2A' : '#DDDDDA'
+    const lineCol = isDark ? '#F2DC00' : '#171716'
     return {
       animation: false,
       grid: { top: 28, right: 16, bottom: 28, left: 48 },
-      tooltip: { trigger: 'axis', backgroundColor: '#0D1119', borderColor: '#22D3EE', textStyle: { color: '#FFFFFF', fontFamily: 'IBM Plex Mono', fontSize: 11 } },
-      legend: { top: 0, right: 0, textStyle: { fontFamily: 'IBM Plex Mono', fontSize: 10, color: '#97A4B9' } },
+      tooltip: { trigger: 'axis', backgroundColor: '#171716', borderColor: '#F2DC00', textStyle: { color: '#FFFFFF', fontFamily: 'IBM Plex Mono', fontSize: 11 } },
+      legend: { top: 0, right: 0, textStyle: { fontFamily: 'IBM Plex Mono', fontSize: 10, color: axisInk } },
       xAxis: {
         type: 'category',
         data: tl.map((d) => d.time),
-        axisLine: { lineStyle: { color: '#31405A' } },
-        axisLabel: { fontFamily: 'IBM Plex Mono', fontSize: 10, color: '#97A4B9' },
+        axisLine: { lineStyle: { color: isDark ? '#464640' : '#171716' } },
+        axisLabel: { fontFamily: 'IBM Plex Mono', fontSize: 10, color: axisInk },
       },
       yAxis: {
         type: 'value',
-        splitLine: { lineStyle: { color: '#232E42', type: 'dashed' } },
-        axisLabel: { fontFamily: 'IBM Plex Mono', fontSize: 10, color: '#97A4B9' },
+        splitLine: { lineStyle: { color: splitCol, type: 'dashed' } },
+        axisLabel: { fontFamily: 'IBM Plex Mono', fontSize: 10, color: axisInk },
       },
       series: [
         {
@@ -83,82 +88,84 @@ export default function Overview() {
           type: 'line',
           data: tl.map((d) => d.packets),
           smooth: false,
-          lineStyle: { color: '#22D3EE', width: 2 },
-          itemStyle: { color: '#22D3EE' },
-          areaStyle: { color: 'rgba(34,211,238,0.12)' },
+          lineStyle: { color: lineCol, width: 2 },
+          itemStyle: { color: lineCol },
+          areaStyle: { color: isDark ? 'rgba(242,220,0,0.09)' : 'rgba(23,23,22,0.06)' },
         },
         {
           name: 'SUSPICIOUS',
           type: 'bar',
           data: tl.map((d) => d.suspicious),
-          itemStyle: { color: '#F43F5E', borderColor: '#FB7185', borderWidth: 1 },
+          itemStyle: { color: isDark ? '#E05252' : '#D9A300', borderColor: isDark ? '#F28B8B' : '#A67C00', borderWidth: 1 },
           barMaxWidth: 16,
         },
       ],
     }
-  }, [traffic])
+  }, [traffic, isDark])
 
   const threatCatOption = useMemo<EChartsOption>(() => {
     const entries = Object.entries(threatStats?.by_category || {})
+    const axisInk = isDark ? '#A5A49B' : '#51514F'
+    const splitCol = isDark ? '#2E2E2A' : '#DDDDDA'
     return {
       animation: false,
       grid: { top: 14, right: 18, bottom: 24, left: 120 },
-      tooltip: { trigger: 'axis', backgroundColor: '#0D1119', textStyle: { color: '#fff', fontFamily: 'IBM Plex Mono', fontSize: 11 } },
+      tooltip: { trigger: 'axis', backgroundColor: '#171716', textStyle: { color: '#fff', fontFamily: 'IBM Plex Mono', fontSize: 11 } },
       xAxis: {
         type: 'value',
-        splitLine: { lineStyle: { color: '#232E42', type: 'dashed' } },
-        axisLabel: { fontFamily: 'IBM Plex Mono', fontSize: 10, color: '#97A4B9' },
+        splitLine: { lineStyle: { color: splitCol, type: 'dashed' } },
+        axisLabel: { fontFamily: 'IBM Plex Mono', fontSize: 10, color: axisInk },
       },
       yAxis: {
         type: 'category',
         data: entries.map(([k]) => k),
-        axisLine: { lineStyle: { color: '#31405A' } },
-        axisLabel: { fontFamily: 'IBM Plex Mono', fontSize: 10, color: '#E8EDF5' },
+        axisLine: { lineStyle: { color: isDark ? '#464640' : '#171716' } },
+        axisLabel: { fontFamily: 'IBM Plex Mono', fontSize: 10, color: isDark ? '#EFEEE9' : '#171716' },
       },
       series: [
         {
           type: 'bar',
           data: entries.map(([, v]) => v),
-          itemStyle: { color: '#22D3EE' },
-          emphasis: { itemStyle: { color: '#67E8F9' } },
+          itemStyle: { color: isDark ? '#F2DC00' : '#262624' },
+          emphasis: { itemStyle: { color: isDark ? '#FFF700' : '#C9B600' } },
           barMaxWidth: 18,
         },
       ],
     }
-  }, [threatStats])
+  }, [threatStats, isDark])
 
   const riskDistOption = useMemo<EChartsOption>(() => {
     const dist = overview?.risk_distribution || {}
     const rows = [
-      { name: 'NORMAL', value: dist.normal || 0, itemStyle: { color: '#334155' } },
-      { name: 'LOW', value: dist.low || 0, itemStyle: { color: '#22D3EE' } },
-      { name: 'SUSPICIOUS', value: dist.suspicious || 0, itemStyle: { color: '#F97316' } },
-      { name: 'HIGH RISK', value: dist.high_risk || 0, itemStyle: { color: '#F43F5E' } },
-      { name: 'ISOLATED', value: dist.isolated || 0, itemStyle: { color: '#10B981' } },
+      { name: 'NORMAL', value: dist.normal || 0, itemStyle: { color: isDark ? '#3A3A35' : '#D7D6CF' } },
+      { name: 'LOW', value: dist.low || 0, itemStyle: { color: '#E8D458' } },
+      { name: 'SUSPICIOUS', value: dist.suspicious || 0, itemStyle: { color: '#B54708' } },
+      { name: 'HIGH RISK', value: dist.high_risk || 0, itemStyle: { color: isDark ? '#E05252' : '#A62626' } },
+      { name: 'ISOLATED', value: dist.isolated || 0, itemStyle: { color: '#1F6E43' } },
     ]
     return {
       animation: false,
-      tooltip: { trigger: 'item', backgroundColor: '#0D1119', textStyle: { color: '#fff', fontFamily: 'IBM Plex Mono', fontSize: 11 } },
-      legend: { bottom: 0, textStyle: { fontFamily: 'IBM Plex Mono', fontSize: 10, color: '#97A4B9' } },
+      tooltip: { trigger: 'item', backgroundColor: '#171716', textStyle: { color: '#fff', fontFamily: 'IBM Plex Mono', fontSize: 11 } },
+      legend: { bottom: 0, textStyle: { fontFamily: 'IBM Plex Mono', fontSize: 10, color: isDark ? '#A5A49B' : '#51514F' } },
       series: [
         {
           type: 'pie',
           radius: ['46%', '72%'],
           center: ['50%', '44%'],
-          itemStyle: { borderColor: '#0D1119', borderWidth: 1 },
+          itemStyle: { borderColor: isDark ? '#1A1A18' : '#FFFFFF', borderWidth: 1.5 },
           label: { show: false },
           data: rows,
         },
       ],
     }
-  }, [overview])
+  }, [overview, isDark])
 
   const scoreColor =
     (overview?.security_score ?? 100) >= 80
-      ? 'text-[#22D3EE]'
+      ? 'text-[#F2DC00]'
       : (overview?.security_score ?? 100) >= 55
-        ? 'text-[#FCD34D]'
-        : 'text-[#FB7185]'
+        ? 'text-[#F5C542]'
+        : 'text-[#FF7A7A]'
 
   return (
     <div className="max-w-[1600px] mx-auto space-y-5">
@@ -200,34 +207,34 @@ export default function Overview() {
       />
 
       {isError && (
-        <div className="p-4 border-2 border-[#6A2232] bg-[#121824] text-xs font-mono-tech text-[#FB7185]">
+        <div className="p-4 border-2 border-[#D49A9A] bg-white text-xs font-mono-tech text-[#A62626]">
           Failed to reach backend API. Verify FastAPI is running on port 8000 (cold starts may take a few seconds).
         </div>
       )}
 
       {/* Top KPI Row */}
       <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-3">
-        <div className="bg-[#0D1119] text-white border border-[#232E42] border-t-[3px] border-t-[#22D3EE] p-4 flex flex-col justify-between shadow-panel">
-          <div className="font-mono-tech text-[10px] font-semibold uppercase tracking-wider text-[#97A4B9]">
+        <div className="bg-[#161614] text-white border border-[#161614] border-t-[3px] border-t-[#F2DC00] p-4 flex flex-col justify-between shadow-panel">
+          <div className="font-mono-tech text-[10px] font-semibold uppercase tracking-wider text-[#B8B7AF]">
             SECURITY SCORE
           </div>
           <div className={`font-display text-4xl font-bold leading-none mt-2 ${scoreColor}`}>
             {isLoading ? '—' : overview?.security_score.toFixed(0)}
-            <span className="text-sm font-mono-tech font-medium text-[#64748B]">/100</span>
+            <span className="text-sm font-mono-tech font-medium text-[#8F8E86]">/100</span>
           </div>
-          <div className="font-mono-tech text-[10px] mt-2 text-[#E8EDF5]">
+          <div className="font-mono-tech text-[10px] mt-2 text-[#E5E4DD]">
             HEALTH: {overview?.network_health || '—'}
           </div>
         </div>
 
-        <div className="bg-[#121824] text-[#E8EDF5] border border-[#232E42] border-t-[3px] border-t-[#F43F5E] p-4 flex flex-col justify-between shadow-panel">
-          <div className="font-mono-tech text-[10px] uppercase tracking-wider text-[#97A4B9] font-semibold">
+        <div className="bg-[#FFFFFF] text-[#171716] border border-[#D7D6CF] border-t-[3px] border-t-[#A62626] p-4 flex flex-col justify-between shadow-panel">
+          <div className="font-mono-tech text-[10px] uppercase tracking-wider text-[#5B5B56] font-semibold">
             CRITICAL INCIDENTS
           </div>
-          <div className="font-display text-4xl font-bold leading-none mt-2 text-[#FB7185]">
+          <div className="font-display text-4xl font-bold leading-none mt-2 text-[#A62626]">
             {isLoading ? '—' : overview?.critical_incidents ?? 0}
           </div>
-          <div className="font-mono-tech text-[10px] mt-2 text-[#97A4B9]">
+          <div className="font-mono-tech text-[10px] mt-2 text-[#6A6A63]">
             OPEN: {overview?.open_incidents ?? 0} TOTAL
           </div>
         </div>
@@ -238,28 +245,28 @@ export default function Overview() {
           { label: 'DETECTED THREATS', value: overview?.total_threats ?? 0, sub: 'HYBRID FUSION HITS' },
           { label: 'TRAFFIC VOLUME', value: formatBytes(overview?.total_bytes ?? 0), sub: `${overview?.total_events ?? 0} EVENTS` },
         ].map((kpi) => (
-          <div key={kpi.label} className="bg-[#121824] border border-[#232E42] p-4 flex flex-col justify-between shadow-panel">
-            <div className="font-mono-tech text-[10px] uppercase tracking-wider text-[#97A4B9] font-semibold">
+          <div key={kpi.label} className="bg-white border border-[#D7D6CF] p-4 flex flex-col justify-between shadow-panel">
+            <div className="font-mono-tech text-[10px] uppercase tracking-wider text-[#6A6A63] font-semibold">
               {kpi.label}
             </div>
-            <div className="font-display text-3xl font-bold leading-none mt-2 text-[#E8EDF5]">
+            <div className="font-display text-3xl font-bold leading-none mt-2 text-[#171716]">
               {isLoading ? '—' : kpi.value}
             </div>
-            <div className="font-mono-tech text-[10px] mt-2 text-[#64748B]">{kpi.sub}</div>
+            <div className="font-mono-tech text-[10px] mt-2 text-[#787770]">{kpi.sub}</div>
           </div>
         ))}
       </div>
 
       {/* Directional Traffic Bar */}
-      <div className="grid grid-cols-1 md:grid-cols-3 border border-[#232E42] bg-[#121824] divide-y md:divide-y-0 md:divide-x divide-[#232E42] shadow-panel">
+      <div className="grid grid-cols-1 md:grid-cols-3 border border-[#D7D6CF] bg-white divide-y md:divide-y-0 md:divide-x divide-[#D7D6CF] shadow-panel">
         {[
           { k: 'INBOUND TRAFFIC', v: formatBytes(overview?.inbound_bytes ?? 0) },
           { k: 'OUTBOUND TRAFFIC', v: formatBytes(overview?.outbound_bytes ?? 0) },
           { k: 'INTERNAL EAST-WEST', v: formatBytes(overview?.internal_bytes ?? 0) },
         ].map((item) => (
           <div key={item.k} className="px-4 py-2.5 flex items-center justify-between font-mono-tech text-xs">
-            <span className="text-[#97A4B9] text-[10px] uppercase font-semibold">{item.k}</span>
-            <span className="font-bold text-[#E8EDF5]">{item.v}</span>
+            <span className="text-[#6A6A63] text-[10px] uppercase font-semibold">{item.k}</span>
+            <span className="font-bold text-[#171716]">{item.v}</span>
           </div>
         ))}
       </div>
@@ -340,7 +347,7 @@ export default function Overview() {
             ) : (
               <table className="w-full text-left border-collapse">
                 <thead>
-                  <tr className="bg-[#182030] border-b border-[#232E42] font-mono-tech text-[10px] uppercase text-[#97A4B9]">
+                  <tr className="bg-[#F8F7F4] border-b border-[#D7D6CF] font-mono-tech text-[10px] uppercase text-[#64635D]">
                     <th className="py-2 px-3">EVENT ID</th>
                     <th className="py-2 px-3">TIME</th>
                     <th className="py-2 px-3">SOURCE → TARGET</th>
@@ -349,13 +356,13 @@ export default function Overview() {
                     <th className="py-2 px-3 text-right">RISK</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#232E42] font-mono-tech text-[11px]">
+                <tbody className="divide-y divide-[#E5E4DD] font-mono-tech text-[11px]">
                   {overview.recent_events.map((ev) => {
                     const st = severityStyle(ev.severity)
                     return (
-                      <tr key={ev.id} className="hover:bg-[#22D3EE]/15">
-                        <td className="py-2 px-3 font-bold text-[#E8EDF5]">{ev.event_uid}</td>
-                        <td className="py-2 px-3 text-[#97A4B9]">{formatTime(ev.timestamp)}</td>
+                      <tr key={ev.id} className="hover:bg-[#F2DC00]/15">
+                        <td className="py-2 px-3 font-bold text-[#171716]">{ev.event_uid}</td>
+                        <td className="py-2 px-3 text-[#64635D]">{formatTime(ev.timestamp)}</td>
                         <td className="py-2 px-3">
                           {ev.src_ip} → {ev.dst_ip}
                         </td>
@@ -375,23 +382,23 @@ export default function Overview() {
       </div>
 
       {/* Innovation quick strip */}
-      <div className="bg-[#0D1119] text-white border border-[#232E42] p-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="bg-[#171716] text-white border border-[#D7D6CF] p-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="flex items-start gap-3">
-          <div className="p-2 bg-[#22D3EE] text-[#090C12] shrink-0">
+          <div className="p-2 bg-[#F2DC00] text-[#171716] shrink-0">
             <ShieldAlert className="w-4 h-4" />
           </div>
           <div>
-            <div className="font-mono-tech text-[10px] text-[#22D3EE] uppercase tracking-widest">
+            <div className="font-mono-tech text-[10px] text-[#F2DC00] uppercase tracking-widest">
               DEMO WORKFLOW // THE COMPROMISED DEVICE
             </div>
-            <div className="text-xs text-[#E8EDF5] mt-0.5">
+            <div className="text-xs text-[#E5E4DD] mt-0.5">
               12 virtual hosts → Port Scan attack → Rule + Isolation Forest + Random Forest fusion → Incident creation → AI Assistant explanation → One-click simulated isolation.
             </div>
           </div>
         </div>
         <div className="flex items-center gap-2 shrink-0">
           <Link to="/network-map">
-            <Button variant="outline" size="sm" className="bg-transparent text-white border-white hover:bg-[#22D3EE] hover:text-[#E8EDF5]">
+            <Button variant="outline" size="sm" className="bg-transparent text-white border-white hover:bg-[#F2DC00] hover:text-[#171716]">
               Topology
             </Button>
           </Link>

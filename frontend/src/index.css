@@ -1,37 +1,48 @@
 @import "tailwindcss";
 
 :root {
+  color-scheme: light;
+
+  /* Refined DOOMSDAY Industrial Palette — high clarity, zero harsh glare */
+  --industrial-yellow: #F2DC00;
+  --industrial-yellow-bright: #FFF700;
+  --industrial-yellow-soft: #FAF5C2;
+  --charcoal-black: #171716;
+  --charcoal-elevated: #232321;
+  --warm-off-white: #F3F2EE;
+  --surface-white: #FFFFFF;
+  --surface-subtle: #F8F7F4;
+  --concrete-grey: #D7D6CF;
+  --concrete-strong: #B8B7AF;
+  --muted-graphite: #5B5B56;
+  --muted-subtle: #787770;
+  --pure-white: #FFFFFF;
+
+  /* Muted Enterprise Semantic Accents */
+  --sev-critical: #A62626;
+  --sev-critical-soft: #FBEAEA;
+  --sev-high: #B54708;
+  --sev-high-soft: #FEF0E6;
+  --sev-medium: #9A6700;
+  --sev-medium-soft: #FCF4D9;
+  --sev-ok: #1F6E43;
+  --sev-ok-soft: #E9F4EE;
+}
+
+html.dark {
   color-scheme: dark;
-
-  /* Tactical Obsidian & Electric Cyan Palette */
-  --bg-void: #090C12;
-  --bg-shell: #0D1119;
-  --bg-panel: #121824;
-  --bg-elevated: #182030;
-  --border-subtle: #232E42;
-  --border-strong: #31405A;
-
-  --text-primary: #E8EDF5;
-  --text-secondary: #97A4B9;
-  --text-muted: #64748B;
-
-  --accent-cyan: #22D3EE;
-  --accent-cyan-bright: #67E8F9;
-  --accent-cyan-deep: #0E2C36;
-
-  --sev-critical: #F43F5E;
-  --sev-critical-soft: #2C1219;
-  --sev-high: #F97316;
-  --sev-high-soft: #2B1B11;
-  --sev-medium: #F59E0B;
-  --sev-medium-soft: #292110;
-  --sev-ok: #10B981;
-  --sev-ok-soft: #0D2820;
+  --warm-off-white: #111110;
+  --surface-white: #1A1A18;
+  --surface-subtle: #22221F;
+  --concrete-grey: #31312D;
+  --concrete-strong: #464640;
+  --muted-graphite: #A5A49B;
+  --muted-subtle: #828179;
 }
 
 @layer base {
   * {
-    border-color: var(--border-subtle);
+    border-color: var(--concrete-grey);
   }
   html,
   body,
@@ -40,8 +51,13 @@
     margin: 0;
     padding: 0;
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-    background-color: var(--bg-void);
-    color: var(--text-primary);
+    background-color: var(--warm-off-white);
+    color: var(--charcoal-black);
+  }
+  html.dark body,
+  html.dark #root {
+    background-color: #111110;
+    color: #EFEEE9;
   }
   h1, h2, h3, h4, .font-display {
     font-family: 'Space Grotesk', sans-serif;
@@ -51,33 +67,218 @@
     font-family: 'IBM Plex Mono', monospace;
     font-variant-numeric: tabular-nums;
   }
-  select option {
-    background-color: #121824;
-    color: #E8EDF5;
+  html.dark select option {
+    background-color: #1A1A18;
+    color: #EFEEE9;
   }
 }
 
-/* Subtle tactical SOC drafting grid */
+/* Soft Swiss editorial drafting grid — adapts smoothly to dark mode */
 .bg-swiss-grid {
-  background-color: var(--bg-void);
+  background-color: var(--warm-off-white);
   background-image:
-    linear-gradient(to right, rgba(34, 211, 238, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(34, 211, 238, 0.03) 1px, transparent 1px);
-  background-size: 36px 36px;
+    linear-gradient(to right, rgba(23, 23, 22, 0.024) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(23, 23, 22, 0.024) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+html.dark .bg-swiss-grid {
+  background-color: #111110;
+  background-image:
+    linear-gradient(to right, rgba(242, 220, 0, 0.032) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(242, 220, 0, 0.032) 1px, transparent 1px);
+  background-size: 32px 32px;
 }
 
 .bg-halftone-dark {
-  background-color: #0B0F17;
-  background-image: radial-gradient(rgba(148, 163, 184, 0.07) 1px, transparent 0);
+  background-color: #141413;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 0);
   background-size: 12px 12px;
 }
 
-/* Crisp dark panel elevation */
+/* Subtle architectural card elevation */
 .shadow-panel {
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.02) inset, 0 4px 14px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 1px 2px rgba(23, 23, 22, 0.045);
+}
+html.dark .shadow-panel {
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.025) inset, 0 4px 12px rgba(0, 0, 0, 0.28);
 }
 
-/* Sleek dark scrollbars */
+/* ============================================================
+   DOOMSDAY DARK MODE — Same Charcoal & Industrial Gold DNA
+   Applies seamlessly across all 10 pages, modals, and tables
+   ============================================================ */
+html.dark .bg-white,
+html.dark .bg-\[\#FFFFFF\] {
+  background-color: #1A1A18 !important;
+}
+html.dark .bg-\[\#F8F7F4\],
+html.dark .bg-\[\#F8F7F4\]\/50,
+html.dark .bg-\[\#EFEFE9\] {
+  background-color: #22221F !important;
+}
+html.dark .bg-\[\#F3F2EE\] {
+  background-color: #111110 !important;
+}
+html.dark .bg-\[\#E5E4DD\] {
+  background-color: #2C2C28 !important;
+}
+html.dark .bg-\[\#171716\] {
+  background-color: #0E0E0D !important;
+}
+html.dark .bg-\[\#161614\] {
+  background-color: #0D0D0C !important;
+}
+
+/* Soft tinted gold surfaces in dark mode */
+html.dark .bg-\[\#FAF5C2\] {
+  background-color: #2B2814 !important;
+}
+html.dark .bg-\[\#FAF5C2\]\/75,
+html.dark .bg-\[\#FAF5C2\]\/65,
+html.dark .bg-\[\#FAF5C2\]\/55,
+html.dark .bg-\[\#FAF5C2\]\/50,
+html.dark .bg-\[\#FAF5C2\]\/40 {
+  background-color: rgba(242, 220, 0, 0.13) !important;
+}
+
+/* Soft semantic tinted pills in dark mode */
+html.dark .bg-\[\#FBEAEA\] {
+  background-color: #301818 !important;
+}
+html.dark .bg-\[\#FEF0E6\] {
+  background-color: #301F14 !important;
+}
+html.dark .bg-\[\#FCF4D9\] {
+  background-color: #2C2512 !important;
+}
+html.dark .bg-\[\#E9F4EE\] {
+  background-color: #132A1F !important;
+}
+
+/* Hairline borders */
+html.dark .border-\[\#D7D6CF\],
+html.dark .border-\[\#E5E4DD\],
+html.dark .border-\[\#E7E6DF\] {
+  border-color: #31312D !important;
+}
+html.dark .border-\[\#C4C3BC\],
+html.dark .border-\[\#B8B7AF\] {
+  border-color: #45453F !important;
+}
+html.dark .border-\[\#171716\],
+html.dark .border-\[\#161614\] {
+  border-color: #4A4A43 !important;
+}
+html.dark .border-\[\#DCD276\] {
+  border-color: #6B6220 !important;
+}
+html.dark .border-\[\#E2B4B4\],
+html.dark .border-\[\#D49A9A\] {
+  border-color: #6A2E2E !important;
+}
+html.dark .border-\[\#EFC6A8\] {
+  border-color: #6B4121 !important;
+}
+html.dark .border-\[\#E6CE82\] {
+  border-color: #665218 !important;
+}
+html.dark .border-\[\#B5D7C4\] {
+  border-color: #24573D !important;
+}
+html.dark .divide-\[\#E5E4DD\] > *,
+html.dark .divide-\[\#D7D6CF\] > *,
+html.dark .divide-\[\#E7E6DF\] > *,
+html.dark .divide-\[\#DDDDDA\] > * {
+  border-color: #2C2C28 !important;
+}
+html.dark .border-\[\#DDDDDA\] {
+  border-color: #2C2C28 !important;
+}
+
+/* Text ink inversion — covers base wrapper, Radix Portals, and inherited elements */
+html.dark [role="dialog"],
+html.dark .text-\[\#171717\],
+html.dark .text-\[\#171716\],
+html.dark .text-\[\#161614\] {
+  color: #EFEEE9 !important;
+}
+html.dark .text-\[\#51514F\],
+html.dark .text-\[\#3F3F3B\],
+html.dark .text-\[\#5B5B56\],
+html.dark .text-\[\#64635D\],
+html.dark .text-\[\#6A6A63\] {
+  color: #A5A49B !important;
+}
+html.dark table td,
+html.dark table th,
+html.dark label,
+html.dark p {
+  color: inherit;
+}
+html.dark .text-\[\#787770\] {
+  color: #828179 !important;
+}
+html.dark .text-\[\#3F3800\],
+html.dark .text-\[\#4D4500\] {
+  color: #F2DC00 !important;
+}
+html.dark .text-\[\#8F1D1D\],
+html.dark .text-\[\#A62626\] {
+  color: #F28B8B !important;
+}
+html.dark .text-\[\#9A3A06\] {
+  color: #FDBA74 !important;
+}
+html.dark .text-\[\#7D5300\],
+html.dark .text-\[\#9A6700\] {
+  color: #F5CE5E !important;
+}
+html.dark .text-\[\#185835\],
+html.dark .text-\[\#1F6E43\] {
+  color: #6EE7A8 !important;
+}
+
+/* Keep solid yellow buttons/badges dark ink for crisp WCAG contrast */
+html.dark .bg-\[\#F2DC00\],
+html.dark .bg-\[\#F2DC00\].text-\[\#171716\],
+html.dark .bg-\[\#F2DC00\].text-\[\#161614\],
+html.dark .bg-\[\#F2DC00\] * {
+  color: #161614 !important;
+}
+
+/* Hover states in dark mode */
+html.dark .hover\:bg-\[\#F8F7F4\]:hover {
+  background-color: #262623 !important;
+}
+html.dark .hover\:bg-\[\#FAF5C2\]:hover {
+  background-color: #363218 !important;
+}
+html.dark .hover\:bg-\[\#FAF5C2\]\/40:hover {
+  background-color: rgba(242, 220, 0, 0.14) !important;
+}
+html.dark .hover\:bg-\[\#E7E6DF\]:hover {
+  background-color: #2D2D29 !important;
+}
+html.dark .hover\:bg-\[\#F2DC00\]:hover,
+html.dark .hover\:bg-\[\#F2DC00\]:hover * {
+  background-color: #F2DC00 !important;
+  color: #161614 !important;
+}
+html.dark .hover\:border-\[\#171716\]:hover {
+  border-color: #F2DC00 !important;
+}
+html.dark .hover\:text-\[\#171716\]:hover {
+  color: #EFEEE9 !important;
+}
+html.dark .hover\:text-\[\#F2DC00\]:hover {
+  color: #F2DC00 !important;
+}
+html.dark .placeholder\:text-\[\#787770\]::placeholder {
+  color: #6E6D66 !important;
+}
+
+/* Refined scrollbars */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -86,28 +287,43 @@
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: #232E42;
+  background: #C4C3BC;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #3B4D6B;
+  background: #5B5B56;
+}
+html.dark ::-webkit-scrollbar-thumb {
+  background: #3A3A35;
+}
+html.dark ::-webkit-scrollbar-thumb:hover {
+  background: #64635D;
 }
 
-/* React Flow tactical dark controls */
+/* React Flow minimal industrial tweaks */
 .react-flow__controls {
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4) !important;
-  border: 1px solid #232E42 !important;
+  box-shadow: 0 1px 3px rgba(23, 23, 22, 0.08) !important;
 }
 .react-flow__controls button {
-  background: #121824 !important;
-  color: #E8EDF5 !important;
-  border-bottom: 1px solid #232E42 !important;
+  background: #FFFFFF !important;
+  color: #171716 !important;
+  border: 1px solid #D7D6CF !important;
   border-radius: 0 !important;
 }
 .react-flow__controls button:hover {
-  background: #182030 !important;
-  color: #22D3EE !important;
+  background: #FAF5C2 !important;
+  border-color: #171716 !important;
 }
-.react-flow__controls button svg {
+html.dark .react-flow__controls button {
+  background: #1A1A18 !important;
+  color: #EFEEE9 !important;
+  border-color: #3A3A35 !important;
+}
+html.dark .react-flow__controls button:hover {
+  background: #2B2814 !important;
+  color: #F2DC00 !important;
+  border-color: #F2DC00 !important;
+}
+html.dark .react-flow__controls button svg {
   fill: currentColor !important;
 }
 .react-flow__attribution {

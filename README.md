@@ -55,18 +55,16 @@ Virtual Twin Sim ─────┘                            │
 
 ## Visual Design System
 
-Tactical Obsidian & Electric Cyan enterprise SOC theme inspired by modern threat-intelligence platforms:
+Retro-industrial Swiss editorial SOC aesthetic using the exact required palette:
 
 | Token | Hex | Usage |
 |---|---|---|
-| Void Obsidian | `#090C12` | Outer canvas, drafting grid, topology background |
-| Tactical Slate | `#0D1119` | Sidebar, global header, modal headers |
-| Panel Surface | `#121824` | Cards, detection ledger, data tables |
-| Elevated Surface | `#182030` | Panel headers, hover states, inputs |
-| Hairline Border | `#232E42` | Dividers, grid rules, card edges |
-| Electric Cyan | `#22D3EE` | Primary accent, active rail, brand mark, CTAs |
-| Coral Crimson | `#F43F5E` | Critical alerts, attack edges, high-risk nodes |
-| Signal Mint | `#10B981` | Healthy status, WS live indicator, isolated hosts |
+| Industrial Yellow | `#FFF700` | Primary accent, active indicators, key actions |
+| Charcoal Black | `#171717` | Sidebar, headers, borders, dark surfaces |
+| Warm Off-White | `#F6F5F2` | Main canvas and light panels |
+| Concrete Grey | `#DDDDDA` | Grid rules, dividers, secondary borders |
+| Muted Graphite | `#51514F` | Secondary text and technical metadata |
+| Pure White | `#FFFFFF` | Card surfaces and dark-surface typography |
 
 Typography: **Space Grotesk** (headings), **Inter** (body), **IBM Plex Mono** (IPs, IDs, timestamps, metrics).
 

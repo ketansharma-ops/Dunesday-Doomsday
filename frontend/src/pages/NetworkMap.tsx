@@ -15,6 +15,7 @@ import '@xyflow/react/dist/style.css'
 import { ShieldBan, ShieldCheck } from 'lucide-react'
 import { apiFetch } from '@/lib/api'
 import { formatBytes } from '@/lib/utils'
+import { useAppStore } from '@/store/useAppStore'
 import { Badge, Button, EmptyState, Input, Panel, PanelHeader, SectionHeader, SelectNative } from '@/components/ui/primitives'
 
 interface TopoNodeData extends Record<string, unknown> {
@@ -48,44 +49,44 @@ interface TopologyResp {
 
 function DeviceNode({ data, selected }: NodeProps<Node<TopoNodeData>>) {
   const status = data.is_isolated ? 'isolated' : data.status
-  let border = 'border-[#31405A]'
-  let headerBg = 'bg-[#182030] text-[#E8EDF5]'
-  let dot = 'bg-[#97A4B9]'
+  let border = 'border-[#171716]'
+  let headerBg = 'bg-[#F8F7F4] text-[#171716]'
+  let dot = 'bg-[#64635D]'
 
   if (status === 'high_risk') {
-    border = 'border-[#F43F5E] border-2'
-    headerBg = 'bg-[#E11D48] text-white'
+    border = 'border-[#D49A9A] border-2'
+    headerBg = 'bg-[#A62626] text-white'
     dot = 'bg-white'
   } else if (status === 'suspicious') {
-    border = 'border-[#22D3EE] border-2'
-    headerBg = 'bg-[#22D3EE] text-[#090C12]'
-    dot = 'bg-[#090C12]'
+    border = 'border-[#171716] border-2'
+    headerBg = 'bg-[#F2DC00] text-[#171716]'
+    dot = 'bg-[#171716]'
   } else if (status === 'isolated') {
-    border = 'border-[#10B981] border-2 border-dashed'
-    headerBg = 'bg-[#0D2820] text-[#6EE7B7]'
-    dot = 'bg-[#10B981]'
+    border = 'border-[#C9B600] border-2 border-dashed'
+    headerBg = 'bg-[#171716] text-[#F2DC00]'
+    dot = 'bg-[#F2DC00]'
   }
 
   return (
     <div
-      className={`min-w-[168px] bg-[#121824] ${border} ${selected ? 'ring-2 ring-[#22D3EE]' : ''}`}
+      className={`min-w-[168px] bg-white ${border} ${selected ? 'ring-2 ring-[#F2DC00]' : ''}`}
     >
-      <Handle type="target" position={Position.Top} className="!bg-[#22D3EE] !w-2 !h-2 !rounded-none" />
+      <Handle type="target" position={Position.Top} className="!bg-[#171716] !w-2 !h-2 !rounded-none" />
       <div className={`px-2 py-1 flex items-center justify-between gap-2 font-mono-tech text-[9px] font-bold uppercase ${headerBg}`}>
         <span className="truncate">{data.role}</span>
         <span className={`w-1.5 h-1.5 shrink-0 ${dot}`} />
       </div>
       <div className="p-2 font-mono-tech">
-        <div className="text-[11px] font-bold text-[#E8EDF5] truncate">{data.hostname}</div>
-        <div className="text-[10px] text-[#97A4B9]">{data.ip_address}</div>
-        <div className="mt-1.5 pt-1 border-t border-[#232E42] flex items-center justify-between text-[9px]">
-          <span className="text-[#97A4B9]">RISK</span>
-          <span className={`font-bold ${data.risk_score >= 65 ? 'text-[#FB7185]' : data.risk_score >= 30 ? 'text-[#FCD34D]' : 'text-[#E8EDF5]'}`}>
+        <div className="text-[11px] font-bold text-[#171716] truncate">{data.hostname}</div>
+        <div className="text-[10px] text-[#64635D]">{data.ip_address}</div>
+        <div className="mt-1.5 pt-1 border-t border-[#E5E4DD] flex items-center justify-between text-[9px]">
+          <span className="text-[#64635D]">RISK</span>
+          <span className={`font-bold ${data.risk_score >= 65 ? 'text-[#A62626]' : data.risk_score >= 30 ? 'text-[#9A6700]' : 'text-[#171716]'}`}>
             {data.risk_score.toFixed(1)}
           </span>
         </div>
       </div>
-      <Handle type="source" position={Position.Bottom} className="!bg-[#22D3EE] !w-2 !h-2 !rounded-none" />
+      <Handle type="source" position={Position.Bottom} className="!bg-[#171716] !w-2 !h-2 !rounded-none" />
     </div>
   )
 }
@@ -94,6 +95,7 @@ const nodeTypes = { device: DeviceNode }
 
 export default function NetworkMap() {
   const queryClient = useQueryClient()
+  const isDark = useAppStore((s) => s.theme === 'dark')
   const [riskFilter, setRiskFilter] = useState('all')
   const [searchIp, setSearchIp] = useState('')
   const [highlightSuspicious, setHighlightSuspicious] = useState(true)
@@ -164,18 +166,18 @@ export default function NetworkMap() {
           target: e.target,
           animated: isSusp,
           label: e.packet_count > 0 ? `${e.protocol} (${e.packet_count})` : undefined,
-          labelBgStyle: { fill: '#0D1119', fillOpacity: 0.9 },
+          labelBgStyle: { fill: isDark ? '#1A1A18' : '#FFFFFF', fillOpacity: 0.9 },
           labelBgPadding: [3, 2],
-          labelStyle: { fontFamily: 'IBM Plex Mono', fontSize: 9, fill: isSusp ? '#FDA4AF' : '#97A4B9', fontWeight: 700 },
+          labelStyle: { fontFamily: 'IBM Plex Mono', fontSize: 9, fill: isSusp ? (isDark ? '#F28B8B' : '#A62626') : (isDark ? '#A5A49B' : '#5B5B56'), fontWeight: 700 },
           style: {
-            stroke: isSusp ? '#F43F5E' : e.protocol === 'LINK' ? '#232E42' : '#475569',
+            stroke: isSusp ? (isDark ? '#E05252' : '#A62626') : e.protocol === 'LINK' ? (isDark ? '#31312D' : '#D7D6CF') : (isDark ? '#828179' : '#4A4A45'),
             strokeWidth: isSusp ? 2.5 : e.protocol === 'LINK' ? 1 : 1.5,
             strokeDasharray: e.protocol === 'LINK' ? '4 4' : undefined,
           },
-          markerEnd: e.protocol !== 'LINK' ? { type: MarkerType.ArrowClosed, color: isSusp ? '#F43F5E' : '#64748B', width: 12, height: 12 } : undefined,
+          markerEnd: e.protocol !== 'LINK' ? { type: MarkerType.ArrowClosed, color: isSusp ? (isDark ? '#E05252' : '#A62626') : (isDark ? '#828179' : '#4A4A45'), width: 12, height: 12 } : undefined,
         }
       })
-  }, [topo, filteredNodes, highlightSuspicious])
+  }, [topo, filteredNodes, highlightSuspicious, isDark])
 
   const selectedNode = useMemo(() => (topo?.nodes || []).find((n) => n.ip_address === selectedIp) || null, [topo, selectedIp])
   const selectedEdges = useMemo(() => (topo?.edges || []).filter((e) => e.source === selectedIp || e.target === selectedIp), [topo, selectedIp])
@@ -202,8 +204,8 @@ export default function NetworkMap() {
               <option value="high_risk">HIGH RISK (65+)</option>
               <option value="isolated">ISOLATED ONLY</option>
             </SelectNative>
-            <label className="flex items-center gap-1.5 text-xs font-mono-tech cursor-pointer px-2 border border-[#232E42] bg-[#121824] h-8">
-              <input type="checkbox" checked={highlightSuspicious} onChange={(e) => setHighlightSuspicious(e.target.checked)} className="accent-[#22D3EE]" />
+            <label className="flex items-center gap-1.5 text-xs font-mono-tech cursor-pointer px-2 border border-[#D7D6CF] bg-white h-8">
+              <input type="checkbox" checked={highlightSuspicious} onChange={(e) => setHighlightSuspicious(e.target.checked)} className="accent-[#171716]" />
               HIGHLIGHT ATTACK EDGES
             </label>
           </>
@@ -211,19 +213,19 @@ export default function NetworkMap() {
       />
 
       {/* Legend */}
-      <div className="flex flex-wrap items-center gap-4 px-3 py-2 bg-[#121824] border border-[#232E42] font-mono-tech text-[10px] uppercase text-[#97A4B9]">
-        <span className="flex items-center gap-1.5"><span className="w-3 h-3 bg-[#182030] border border-[#31405A]" /> Normal</span>
-        <span className="flex items-center gap-1.5"><span className="w-3 h-3 bg-[#22D3EE] border border-[#67E8F9]" /> Suspicious</span>
-        <span className="flex items-center gap-1.5"><span className="w-3 h-3 bg-[#E11D48] border border-[#F43F5E]" /> High Risk</span>
-        <span className="flex items-center gap-1.5"><span className="w-3 h-3 bg-[#0D2820] border border-[#10B981] border-dashed" /> Isolated</span>
-        <span className="ml-auto text-[#64748B]">NODES: {filteredNodes.length} // EDGES: {filteredEdges.length}</span>
+      <div className="flex flex-wrap items-center gap-4 px-3 py-2 bg-white border border-[#D7D6CF] font-mono-tech text-[10px] uppercase">
+        <span className="flex items-center gap-1.5"><span className="w-3 h-3 bg-[#F8F7F4] border border-[#D7D6CF]" /> Normal</span>
+        <span className="flex items-center gap-1.5"><span className="w-3 h-3 bg-[#FAF5C2] border border-[#DCD276] text-[#3F3800]" /> Suspicious</span>
+        <span className="flex items-center gap-1.5"><span className="w-3 h-3 bg-[#A62626] border border-[#D7D6CF]" /> High Risk</span>
+        <span className="flex items-center gap-1.5"><span className="w-3 h-3 bg-[#171716] border border-[#C9B600] border-dashed" /> Isolated</span>
+        <span className="ml-auto text-[#64635D]">NODES: {filteredNodes.length} // EDGES: {filteredEdges.length}</span>
       </div>
 
       <div className="grid grid-cols-1 xl:grid-cols-4 gap-4">
         <Panel className="xl:col-span-3 overflow-hidden">
-          <div className="h-[580px] bg-[#090C12]">
+          <div className="h-[580px] bg-[#F8F7F4]">
             {isLoading ? (
-              <div className="h-full flex items-center justify-center font-mono-tech text-xs text-[#97A4B9]">Loading topology graph...</div>
+              <div className="h-full flex items-center justify-center font-mono-tech text-xs text-[#64635D]">Loading topology graph...</div>
             ) : filteredNodes.length === 0 ? (
               <div className="p-8">
                 <EmptyState title="No matching topology nodes" description="Reset filters or run Simulation Lab to populate virtual hosts." />
@@ -238,7 +240,7 @@ export default function NetworkMap() {
                 minZoom={0.35}
                 onNodeClick={(_, node) => setSelectedIp(node.id)}
               >
-                <Background color="#1E293B" gap={24} size={1} />
+                <Background color={isDark ? '#2E2E2A' : '#E5E4DD'} gap={24} size={1} />
                 <Controls showInteractive={false} />
               </ReactFlow>
             )}
@@ -249,36 +251,36 @@ export default function NetworkMap() {
         <Panel className="flex flex-col">
           <PanelHeader index="INS" title="Device Inspector" dark />
           {!selectedNode ? (
-            <div className="p-4 text-xs font-mono-tech text-[#97A4B9]">Select a device node on the map to inspect details.</div>
+            <div className="p-4 text-xs font-mono-tech text-[#64635D]">Select a device node on the map to inspect details.</div>
           ) : (
             <div className="p-4 space-y-4 flex-1 overflow-y-auto">
               <div>
-                <div className="font-mono-tech text-[10px] text-[#97A4B9] uppercase">{selectedNode.role}</div>
-                <div className="font-display text-xl font-bold text-[#E8EDF5]">{selectedNode.hostname}</div>
-                <div className="font-mono-tech text-xs text-[#97A4B9]">{selectedNode.ip_address}</div>
+                <div className="font-mono-tech text-[10px] text-[#64635D] uppercase">{selectedNode.role}</div>
+                <div className="font-display text-xl font-bold text-[#171716]">{selectedNode.hostname}</div>
+                <div className="font-mono-tech text-xs text-[#64635D]">{selectedNode.ip_address}</div>
                 <div className="mt-2 flex items-center gap-2">
-                  <Badge className={selectedNode.is_isolated ? 'bg-[#0D1119] text-[#22D3EE] border-[#22D3EE]' : selectedNode.risk_score >= 65 ? 'bg-[#2C1219] text-[#FDA4AF] border-[#6A2232]' : selectedNode.risk_score >= 30 ? 'bg-[#0E2C36] text-[#67E8F9] border-[#1B5364]' : 'bg-[#232E42] text-[#E8EDF5] border-[#97A4B9]'}>
+                  <Badge className={selectedNode.is_isolated ? 'bg-[#171716] text-[#F2DC00] border-[#C9B600]' : selectedNode.risk_score >= 65 ? 'bg-[#FBEAEA] text-[#8F1D1D] border-[#E2B4B4]' : selectedNode.risk_score >= 30 ? 'bg-[#FAF5C2] text-[#4D4500] border-[#DCD276]' : 'bg-[#E5E4DD] text-[#171716] border-[#64635D]'}>
                     {selectedNode.is_isolated ? 'ISOLATED' : selectedNode.status.toUpperCase()}
                   </Badge>
-                  <Badge className="bg-[#121824] text-[#E8EDF5] border-[#31405A]">{selectedNode.mode.toUpperCase()}</Badge>
+                  <Badge className="bg-white text-[#171716] border-[#171716]">{selectedNode.mode.toUpperCase()}</Badge>
                 </div>
               </div>
 
               <div className="grid grid-cols-2 gap-2 font-mono-tech text-xs">
-                <div className="border border-[#232E42] p-2 bg-[#182030]">
-                  <div className="text-[9px] text-[#97A4B9]">RISK SCORE</div>
+                <div className="border border-[#D7D6CF] p-2 bg-[#F8F7F4]">
+                  <div className="text-[9px] text-[#64635D]">RISK SCORE</div>
                   <div className="font-bold text-lg">{selectedNode.risk_score.toFixed(1)}</div>
                 </div>
-                <div className="border border-[#232E42] p-2 bg-[#182030]">
-                  <div className="text-[9px] text-[#97A4B9]">THREATS</div>
+                <div className="border border-[#D7D6CF] p-2 bg-[#F8F7F4]">
+                  <div className="text-[9px] text-[#64635D]">THREATS</div>
                   <div className="font-bold text-lg">{selectedNode.threat_count}</div>
                 </div>
-                <div className="border border-[#232E42] p-2">
-                  <div className="text-[9px] text-[#97A4B9]">BYTES IN</div>
+                <div className="border border-[#E5E4DD] p-2">
+                  <div className="text-[9px] text-[#64635D]">BYTES IN</div>
                   <div className="font-bold">{formatBytes(selectedNode.bytes_in)}</div>
                 </div>
-                <div className="border border-[#232E42] p-2">
-                  <div className="text-[9px] text-[#97A4B9]">BYTES OUT</div>
+                <div className="border border-[#E5E4DD] p-2">
+                  <div className="text-[9px] text-[#64635D]">BYTES OUT</div>
                   <div className="font-bold">{formatBytes(selectedNode.bytes_out)}</div>
                 </div>
               </div>
@@ -306,19 +308,19 @@ export default function NetworkMap() {
               </div>
 
               <div>
-                <div className="font-mono-tech text-[10px] font-bold uppercase text-[#97A4B9] mb-2">
+                <div className="font-mono-tech text-[10px] font-bold uppercase text-[#64635D] mb-2">
                   CONNECTED PEERS ({selectedEdges.length})
                 </div>
                 <div className="space-y-1.5 max-h-56 overflow-y-auto">
                   {selectedEdges.map((e) => (
-                    <div key={e.id} className={`p-2 border font-mono-tech text-[10px] ${e.is_suspicious ? 'border-[#6A2232] bg-[#2C1219]/70' : 'border-[#232E42] bg-[#182030]'}`}>
+                    <div key={e.id} className={`p-2 border font-mono-tech text-[10px] ${e.is_suspicious ? 'border-[#D49A9A] bg-[#A62626]/5' : 'border-[#E5E4DD] bg-[#F8F7F4]'}`}>
                       <div className="flex justify-between font-bold">
                         <span>{e.source === selectedNode.ip_address ? `→ ${e.target}` : `← ${e.source}`}</span>
                         <span>{e.protocol}</span>
                       </div>
-                      <div className="flex justify-between text-[#97A4B9] mt-0.5">
+                      <div className="flex justify-between text-[#64635D] mt-0.5">
                         <span>{e.packet_count} pkts</span>
-                        <span className={e.is_suspicious ? 'text-[#FB7185] font-bold' : ''}>RISK {e.risk_score.toFixed(1)}</span>
+                        <span className={e.is_suspicious ? 'text-[#A62626] font-bold' : ''}>RISK {e.risk_score.toFixed(1)}</span>
                       </div>
                     </div>
                   ))}

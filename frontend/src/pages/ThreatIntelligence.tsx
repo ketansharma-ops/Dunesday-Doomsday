@@ -50,7 +50,7 @@ export default function ThreatIntelligence() {
       />
 
       {/* Filter bar */}
-      <div className="flex flex-wrap items-center gap-2 p-3 bg-[#121824] border border-[#232E42]">
+      <div className="flex flex-wrap items-center gap-2 p-3 bg-white border border-[#D7D6CF]">
         <Input
           placeholder="Search IP, event ID, category..."
           value={search}
@@ -73,7 +73,7 @@ export default function ThreatIntelligence() {
           <option value="Traffic Anomaly">Traffic Anomaly</option>
           <option value="Unknown Anomaly">Unknown Anomaly</option>
         </SelectNative>
-        <div className="ml-auto font-mono-tech text-[11px] text-[#97A4B9]">TOTAL: {data?.total ?? 0}</div>
+        <div className="ml-auto font-mono-tech text-[11px] text-[#64635D]">TOTAL: {data?.total ?? 0}</div>
       </div>
 
       <div className="grid grid-cols-1 xl:grid-cols-3 gap-4">
@@ -92,7 +92,7 @@ export default function ThreatIntelligence() {
           />
           <div className="overflow-x-auto">
             {isLoading ? (
-              <div className="p-8 text-center font-mono-tech text-xs text-[#97A4B9]">Loading threats...</div>
+              <div className="p-8 text-center font-mono-tech text-xs text-[#64635D]">Loading threats...</div>
             ) : items.length === 0 ? (
               <div className="p-5">
                 <EmptyState title="No threat detections" description="Run a scenario in Simulation Lab or monitor live traffic to generate detections." />
@@ -100,7 +100,7 @@ export default function ThreatIntelligence() {
             ) : (
               <table className="w-full text-left border-collapse">
                 <thead>
-                  <tr className="bg-[#0D1119] text-white font-mono-tech text-[10px] uppercase">
+                  <tr className="bg-[#171716] text-white font-mono-tech text-[10px] uppercase">
                     <th className="py-2 px-3">EVENT ID</th>
                     <th className="py-2 px-3">SOURCE → TARGET</th>
                     <th className="py-2 px-3">CATEGORY</th>
@@ -109,7 +109,7 @@ export default function ThreatIntelligence() {
                     <th className="py-2 px-3 text-right">RISK</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#232E42] font-mono-tech text-[11px]">
+                <tbody className="divide-y divide-[#E5E4DD] font-mono-tech text-[11px]">
                   {items.map((t) => {
                     const st = severityStyle(t.severity)
                     const active = selected?.id === t.id
@@ -117,12 +117,12 @@ export default function ThreatIntelligence() {
                       <tr
                         key={t.id}
                         onClick={() => setSelectedId(t.id)}
-                        className={`cursor-pointer ${active ? 'bg-[#22D3EE]/35' : 'hover:bg-[#182030]'}`}
+                        className={`cursor-pointer ${active ? 'bg-[#F2DC00]/35' : 'hover:bg-[#F8F7F4]'}`}
                       >
                         <td className="py-2 px-3 font-bold">{t.event_uid}</td>
                         <td className="py-2 px-3">{t.src_ip} → {t.dst_ip}</td>
                         <td className="py-2 px-3 font-sans font-medium text-xs">{t.threat_category}</td>
-                        <td className="py-2 px-3 text-[10px] text-[#97A4B9] uppercase">{t.detection_method}</td>
+                        <td className="py-2 px-3 text-[10px] text-[#64635D] uppercase">{t.detection_method}</td>
                         <td className="py-2 px-3">
                           <Badge className={`${st.bg} ${st.text} ${st.border}`}>{st.label}</Badge>
                         </td>
@@ -140,7 +140,7 @@ export default function ThreatIntelligence() {
         <Panel>
           <PanelHeader index="XAI" title="Explainable Detection" subtitle="Why this event was flagged" dark />
           {!selected ? (
-            <div className="p-5 font-mono-tech text-xs text-[#97A4B9]">Select a threat row to inspect its hybrid ML evidence.</div>
+            <div className="p-5 font-mono-tech text-xs text-[#64635D]">Select a threat row to inspect its hybrid ML evidence.</div>
           ) : (
             <div className="p-4 space-y-4">
               <div>
@@ -151,21 +151,21 @@ export default function ThreatIntelligence() {
                   </Badge>
                 </div>
                 <div className="font-display text-lg font-bold mt-1">{selected.threat_category}</div>
-                <div className="font-mono-tech text-[10px] text-[#97A4B9]">{formatDateTime(selected.timestamp)} // {selected.mode.toUpperCase()}</div>
+                <div className="font-mono-tech text-[10px] text-[#64635D]">{formatDateTime(selected.timestamp)} // {selected.mode.toUpperCase()}</div>
               </div>
 
-              <div className="p-3 bg-[#182030] border border-[#232E42] text-xs leading-relaxed">
+              <div className="p-3 bg-[#F8F7F4] border border-[#D7D6CF] text-xs leading-relaxed">
                 {selected.explanation}
               </div>
 
               {/* Score Breakdown */}
               {selected.evidence_json?.score_breakdown && (
                 <div>
-                  <div className="font-mono-tech text-[10px] font-bold uppercase text-[#97A4B9] mb-1.5">FUSION SCORE BREAKDOWN</div>
+                  <div className="font-mono-tech text-[10px] font-bold uppercase text-[#64635D] mb-1.5">FUSION SCORE BREAKDOWN</div>
                   <div className="space-y-1 font-mono-tech text-[11px]">
                     {Object.entries(selected.evidence_json.score_breakdown).map(([k, v]) => (
-                      <div key={k} className="flex items-center justify-between border-b border-[#232E42] py-1">
-                        <span className="text-[#97A4B9] uppercase">{k.replace(/_/g, ' ')}</span>
+                      <div key={k} className="flex items-center justify-between border-b border-[#E5E4DD] py-1">
+                        <span className="text-[#64635D] uppercase">{k.replace(/_/g, ' ')}</span>
                         <span className="font-bold">{Number(v).toFixed(1)}</span>
                       </div>
                     ))}
@@ -175,17 +175,17 @@ export default function ThreatIntelligence() {
 
               {/* Triggered rules */}
               <div>
-                <div className="font-mono-tech text-[10px] font-bold uppercase text-[#97A4B9] mb-1.5">
+                <div className="font-mono-tech text-[10px] font-bold uppercase text-[#64635D] mb-1.5">
                   TRIGGERED RULES ({selected.triggered_rules?.length || 0})
                 </div>
                 {!selected.triggered_rules?.length ? (
-                  <div className="text-[11px] font-mono-tech text-[#97A4B9]">No rule thresholds breached.</div>
+                  <div className="text-[11px] font-mono-tech text-[#64635D]">No rule thresholds breached.</div>
                 ) : (
                   <div className="space-y-1.5">
                     {selected.triggered_rules.map((r) => (
-                      <div key={r.rule_id} className="p-2 border border-[#232E42] bg-[#22D3EE]/20 text-[11px]">
+                      <div key={r.rule_id} className="p-2 border border-[#D7D6CF] bg-[#F2DC00]/20 text-[11px]">
                         <div className="font-mono-tech font-bold">[{r.rule_id}] {r.name}</div>
-                        <div className="text-[#97A4B9] mt-0.5">{r.explanation}</div>
+                        <div className="text-[#64635D] mt-0.5">{r.explanation}</div>
                       </div>
                     ))}
                   </div>
@@ -195,7 +195,7 @@ export default function ThreatIntelligence() {
               {/* RF Probabilities */}
               {selected.evidence_json?.rf_probabilities && (
                 <div>
-                  <div className="font-mono-tech text-[10px] font-bold uppercase text-[#97A4B9] mb-1.5">
+                  <div className="font-mono-tech text-[10px] font-bold uppercase text-[#64635D] mb-1.5">
                     RANDOM FOREST PROBABILITIES
                   </div>
                   <div className="space-y-1.5">
@@ -207,9 +207,9 @@ export default function ThreatIntelligence() {
                             <span>{cls}</span>
                             <span className="font-bold">{(prob * 100).toFixed(1)}%</span>
                           </div>
-                          <div className="h-2 bg-[#232E42] border border-[#232E42]">
+                          <div className="h-2 bg-[#E5E4DD] border border-[#D7D6CF]">
                             <div
-                              className={`h-full ${cls === selected.model_prediction ? 'bg-[#0D1119]' : 'bg-[#97A4B9]'}`}
+                              className={`h-full ${cls === selected.model_prediction ? 'bg-[#171716]' : 'bg-[#64635D]'}`}
                               style={{ width: `${Math.min(100, prob * 100)}%` }}
                             />
                           </div>
@@ -220,8 +220,8 @@ export default function ThreatIntelligence() {
               )}
 
               {/* Isolation Forest */}
-              <div className="p-2.5 border border-[#232E42] flex items-center justify-between font-mono-tech text-[11px]">
-                <span className="text-[#97A4B9]">ISOLATION FOREST</span>
+              <div className="p-2.5 border border-[#D7D6CF] flex items-center justify-between font-mono-tech text-[11px]">
+                <span className="text-[#64635D]">ISOLATION FOREST</span>
                 <span className="font-bold">
                   {selected.is_anomaly ? 'ANOMALY' : 'NORMAL'} ({(selected.anomaly_score ?? 0).toFixed(2)})
                 </span>
