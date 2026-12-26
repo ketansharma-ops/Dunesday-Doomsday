@@ -1,35 +1,37 @@
 @import "tailwindcss";
 
 :root {
-  /* Refined DOOMSDAY Industrial Palette — high clarity, zero harsh glare */
-  --industrial-yellow: #F2DC00;
-  --industrial-yellow-bright: #FFF700;
-  --industrial-yellow-soft: #FAF5C2;
-  --charcoal-black: #171716;
-  --charcoal-elevated: #232321;
-  --warm-off-white: #F3F2EE;
-  --surface-white: #FFFFFF;
-  --surface-subtle: #F8F7F4;
-  --concrete-grey: #D7D6CF;
-  --concrete-strong: #B8B7AF;
-  --muted-graphite: #5B5B56;
-  --muted-subtle: #787770;
-  --pure-white: #FFFFFF;
+  color-scheme: dark;
 
-  /* Muted Enterprise Semantic Accents */
-  --sev-critical: #A62626;
-  --sev-critical-soft: #FBEAEA;
-  --sev-high: #B54708;
-  --sev-high-soft: #FEF0E6;
-  --sev-medium: #9A6700;
-  --sev-medium-soft: #FCF4D9;
-  --sev-ok: #1F6E43;
-  --sev-ok-soft: #E9F4EE;
+  /* Tactical Obsidian & Electric Cyan Palette */
+  --bg-void: #090C12;
+  --bg-shell: #0D1119;
+  --bg-panel: #121824;
+  --bg-elevated: #182030;
+  --border-subtle: #232E42;
+  --border-strong: #31405A;
+
+  --text-primary: #E8EDF5;
+  --text-secondary: #97A4B9;
+  --text-muted: #64748B;
+
+  --accent-cyan: #22D3EE;
+  --accent-cyan-bright: #67E8F9;
+  --accent-cyan-deep: #0E2C36;
+
+  --sev-critical: #F43F5E;
+  --sev-critical-soft: #2C1219;
+  --sev-high: #F97316;
+  --sev-high-soft: #2B1B11;
+  --sev-medium: #F59E0B;
+  --sev-medium-soft: #292110;
+  --sev-ok: #10B981;
+  --sev-ok-soft: #0D2820;
 }
 
 @layer base {
   * {
-    border-color: var(--concrete-grey);
+    border-color: var(--border-subtle);
   }
   html,
   body,
@@ -38,8 +40,8 @@
     margin: 0;
     padding: 0;
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-    background-color: var(--warm-off-white);
-    color: var(--charcoal-black);
+    background-color: var(--bg-void);
+    color: var(--text-primary);
   }
   h1, h2, h3, h4, .font-display {
     font-family: 'Space Grotesk', sans-serif;
@@ -49,29 +51,33 @@
     font-family: 'IBM Plex Mono', monospace;
     font-variant-numeric: tabular-nums;
   }
+  select option {
+    background-color: #121824;
+    color: #E8EDF5;
+  }
 }
 
-/* Soft Swiss editorial drafting grid — subtle enough to never compete with data */
+/* Subtle tactical SOC drafting grid */
 .bg-swiss-grid {
-  background-color: var(--warm-off-white);
+  background-color: var(--bg-void);
   background-image:
-    linear-gradient(to right, rgba(23, 23, 22, 0.024) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(23, 23, 22, 0.024) 1px, transparent 1px);
-  background-size: 32px 32px;
+    linear-gradient(to right, rgba(34, 211, 238, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(34, 211, 238, 0.03) 1px, transparent 1px);
+  background-size: 36px 36px;
 }
 
 .bg-halftone-dark {
-  background-color: #141413;
-  background-image: radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 0);
+  background-color: #0B0F17;
+  background-image: radial-gradient(rgba(148, 163, 184, 0.07) 1px, transparent 0);
   background-size: 12px 12px;
 }
 
-/* Subtle architectural card elevation */
+/* Crisp dark panel elevation */
 .shadow-panel {
-  box-shadow: 0 1px 2px rgba(23, 23, 22, 0.045);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.02) inset, 0 4px 14px rgba(0, 0, 0, 0.25);
 }
 
-/* Refined scrollbars */
+/* Sleek dark scrollbars */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -80,23 +86,30 @@
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: #C4C3BC;
+  background: #232E42;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #5B5B56;
+  background: #3B4D6B;
 }
 
-/* React Flow minimal industrial tweaks */
+/* React Flow tactical dark controls */
 .react-flow__controls {
-  box-shadow: 0 1px 3px rgba(23, 23, 22, 0.08) !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4) !important;
+  border: 1px solid #232E42 !important;
 }
 .react-flow__controls button {
-  background: #FFFFFF !important;
-  color: #171716 !important;
-  border: 1px solid #D7D6CF !important;
+  background: #121824 !important;
+  color: #E8EDF5 !important;
+  border-bottom: 1px solid #232E42 !important;
   border-radius: 0 !important;
 }
 .react-flow__controls button:hover {
-  background: #FAF5C2 !important;
-  border-color: #171716 !important;
+  background: #182030 !important;
+  color: #22D3EE !important;
+}
+.react-flow__controls button svg {
+  fill: currentColor !important;
+}
+.react-flow__attribution {
+  display: none !important;
 }
