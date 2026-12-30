@@ -388,7 +388,7 @@ export default function Overview() {
             <ShieldAlert className="w-4 h-4" />
           </div>
           <div>
-            <div className="font-mono-tech text-[10px] text-[#1657D7] uppercase tracking-widest">
+            <div className="font-mono-tech text-[10px] text-[#B7D7FE] uppercase tracking-widest">
               DEMO WORKFLOW // THE COMPROMISED DEVICE
             </div>
             <div className="text-xs text-[#E3EEFF] mt-0.5">

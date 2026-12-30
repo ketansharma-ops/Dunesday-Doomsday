@@ -203,7 +203,7 @@ export function HelpGuideModal({ open, onOpenChange, onDismissRemember }: HelpGu
             <button
               onClick={handleClose}
               aria-label="Close help guide"
-              className="h-8 w-8 border border-[#3E5775] text-[#CEDDF2] hover:bg-[#1657D7] hover:text-white hover:border-[#1657D7] flex items-center justify-center cursor-pointer shrink-0 transition-colors"
+              className="h-8 w-8 border border-[#3E5775] text-[#CEDDF2] hover:bg-[#1657D7] hover:text-white hover:border-[#1657D7] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B7D7FE] flex items-center justify-center cursor-pointer shrink-0 transition-colors"
             >
               <X className="w-4 h-4" />
             </button>
