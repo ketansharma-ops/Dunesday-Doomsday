@@ -36,21 +36,21 @@ export function formatDateTime(iso: string | null | undefined): string {
 export function severityStyle(sev: string): { bg: string; text: string; border: string; label: string } {
   switch ((sev || '').toLowerCase()) {
     case 'critical':
-      return { bg: 'bg-[#FBEAEA]', text: 'text-[#8F1D1D]', border: 'border-[#E2B4B4]', label: 'CRITICAL' }
+      return { bg: 'bg-[#FEE4E2]', text: 'text-[#912018]', border: 'border-[#FDA29B]', label: 'CRITICAL' }
     case 'high':
-      return { bg: 'bg-[#FEF0E6]', text: 'text-[#9A3A06]', border: 'border-[#EFC6A8]', label: 'HIGH' }
+      return { bg: 'bg-[#FEF0E6]', text: 'text-[#9A3412]', border: 'border-[#FDBA74]', label: 'HIGH' }
     case 'medium':
-      return { bg: 'bg-[#FCF4D9]', text: 'text-[#7D5300]', border: 'border-[#E6CE82]', label: 'MEDIUM' }
+      return { bg: 'bg-[#FEF0C7]', text: 'text-[#854D0E]', border: 'border-[#FCD34D]', label: 'MEDIUM' }
     case 'low':
-      return { bg: 'bg-[#FAF5C2]', text: 'text-[#4D4500]', border: 'border-[#DCD276]', label: 'LOW' }
+      return { bg: 'bg-[#DBECFE]', text: 'text-[#1657D7]', border: 'border-[#B7D7FE]', label: 'LOW' }
     case 'isolated':
-      return { bg: 'bg-[#171716]', text: 'text-[#F2DC00]', border: 'border-[#171716]', label: 'ISOLATED' }
+      return { bg: 'bg-[#0F254A]', text: 'text-[#B7D7FE]', border: 'border-[#1657D7]', label: 'ISOLATED' }
     case 'healthy':
     case 'nominal':
     case 'contained':
     case 'resolved':
-      return { bg: 'bg-[#E9F4EE]', text: 'text-[#185835]', border: 'border-[#B5D7C4]', label: (sev || 'NORMAL').toUpperCase() }
+      return { bg: 'bg-[#ECFDF3]', text: 'text-[#065F46]', border: 'border-[#86EFAC]', label: (sev || 'NORMAL').toUpperCase() }
     default:
-      return { bg: 'bg-[#EFEFE9]', text: 'text-[#3F3F3B]', border: 'border-[#D1D0C8]', label: (sev || 'NORMAL').toUpperCase() }
+      return { bg: 'bg-[#E2EAF5]', text: 'text-[#3E5775]', border: 'border-[#ACBED2]', label: (sev || 'NORMAL').toUpperCase() }
   }
 }

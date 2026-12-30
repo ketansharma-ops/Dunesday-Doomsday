@@ -57,16 +57,21 @@ Virtual Twin Sim ─────┘                            │
 
 ## Visual Design System
 
-Retro-industrial Swiss editorial SOC aesthetic using the exact required palette:
+Clean executive SOC palette matched directly to the DOOMSDAY presentation deck (**Navy Blue + Royal Blue + Off White**), with a persistent Light / Dark Mode toggle:
 
 | Token | Hex | Usage |
 |---|---|---|
-| Industrial Yellow | `#FFF700` | Primary accent, active indicators, key actions |
-| Charcoal Black | `#171717` | Sidebar, headers, borders, dark surfaces |
-| Warm Off-White | `#F6F5F2` | Main canvas and light panels |
-| Concrete Grey | `#DDDDDA` | Grid rules, dividers, secondary borders |
-| Muted Graphite | `#51514F` | Secondary text and technical metadata |
-| Pure White | `#FFFFFF` | Card surfaces and dark-surface typography |
+| Royal Blue | `#1657D7` | Primary accent, active nav, CTAs, highlights |
+| Navy Blue | `#0F254A` | Sidebar, headings, dark panels, modal headers |
+| Off White | `#F3F6FB` | Main light canvas & drafting grid |
+| Light Steel Blue | `#E2EAF5` | Card headers, subtle surfaces, secondary buttons |
+| Powder Blue | `#CEDDF2` | Secondary panels, dividers, borders |
+| Sky Blue | `#B7D7FE` | Accent highlights & dark-panel indicators |
+| Pale Blue | `#DBECFE` | Info panels & selected table rows |
+| Slate Blue | `#3E5775` | Body & secondary text |
+| Muted Blue | `#ACBED2` | Input borders & structural hairlines |
+| Ice Blue | `#E3EEFF` | Secondary text on dark panels |
+| White | `#FFFFFF` | Card surfaces & text on dark backgrounds |
 
 Typography: **Space Grotesk** (headings), **Inter** (body), **IBM Plex Mono** (IPs, IDs, timestamps, metrics).
 

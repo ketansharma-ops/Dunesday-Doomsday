@@ -63,18 +63,18 @@ export default function Overview() {
 
   const trafficOption = useMemo<EChartsOption>(() => {
     const tl = traffic?.timeline || []
-    const axisInk = isDark ? '#A5A49B' : '#51514F'
-    const splitCol = isDark ? '#2E2E2A' : '#DDDDDA'
-    const lineCol = isDark ? '#F2DC00' : '#171716'
+    const axisInk = isDark ? '#B7D7FE' : '#3E5775'
+    const splitCol = isDark ? '#1D375E' : '#CEDDF2'
+    const lineCol = isDark ? '#7BB4FF' : '#1657D7'
     return {
       animation: false,
       grid: { top: 28, right: 16, bottom: 28, left: 48 },
-      tooltip: { trigger: 'axis', backgroundColor: '#171716', borderColor: '#F2DC00', textStyle: { color: '#FFFFFF', fontFamily: 'IBM Plex Mono', fontSize: 11 } },
+      tooltip: { trigger: 'axis', backgroundColor: '#0F254A', borderColor: '#1657D7', textStyle: { color: '#FFFFFF', fontFamily: 'IBM Plex Mono', fontSize: 11 } },
       legend: { top: 0, right: 0, textStyle: { fontFamily: 'IBM Plex Mono', fontSize: 10, color: axisInk } },
       xAxis: {
         type: 'category',
         data: tl.map((d) => d.time),
-        axisLine: { lineStyle: { color: isDark ? '#464640' : '#171716' } },
+        axisLine: { lineStyle: { color: isDark ? '#2A4773' : '#0F254A' } },
         axisLabel: { fontFamily: 'IBM Plex Mono', fontSize: 10, color: axisInk },
       },
       yAxis: {
@@ -90,13 +90,13 @@ export default function Overview() {
           smooth: false,
           lineStyle: { color: lineCol, width: 2 },
           itemStyle: { color: lineCol },
-          areaStyle: { color: isDark ? 'rgba(242,220,0,0.09)' : 'rgba(23,23,22,0.06)' },
+          areaStyle: { color: isDark ? 'rgba(22,87,215,0.16)' : 'rgba(22,87,215,0.08)' },
         },
         {
           name: 'SUSPICIOUS',
           type: 'bar',
           data: tl.map((d) => d.suspicious),
-          itemStyle: { color: isDark ? '#E05252' : '#D9A300', borderColor: isDark ? '#F28B8B' : '#A67C00', borderWidth: 1 },
+          itemStyle: { color: isDark ? '#F04438' : '#B42318', borderColor: isDark ? '#FDA29B' : '#912018', borderWidth: 1 },
           barMaxWidth: 16,
         },
       ],
@@ -105,12 +105,12 @@ export default function Overview() {
 
   const threatCatOption = useMemo<EChartsOption>(() => {
     const entries = Object.entries(threatStats?.by_category || {})
-    const axisInk = isDark ? '#A5A49B' : '#51514F'
-    const splitCol = isDark ? '#2E2E2A' : '#DDDDDA'
+    const axisInk = isDark ? '#B7D7FE' : '#3E5775'
+    const splitCol = isDark ? '#1D375E' : '#CEDDF2'
     return {
       animation: false,
       grid: { top: 14, right: 18, bottom: 24, left: 120 },
-      tooltip: { trigger: 'axis', backgroundColor: '#171716', textStyle: { color: '#fff', fontFamily: 'IBM Plex Mono', fontSize: 11 } },
+      tooltip: { trigger: 'axis', backgroundColor: '#0F254A', textStyle: { color: '#fff', fontFamily: 'IBM Plex Mono', fontSize: 11 } },
       xAxis: {
         type: 'value',
         splitLine: { lineStyle: { color: splitCol, type: 'dashed' } },
@@ -119,15 +119,15 @@ export default function Overview() {
       yAxis: {
         type: 'category',
         data: entries.map(([k]) => k),
-        axisLine: { lineStyle: { color: isDark ? '#464640' : '#171716' } },
-        axisLabel: { fontFamily: 'IBM Plex Mono', fontSize: 10, color: isDark ? '#EFEEE9' : '#171716' },
+        axisLine: { lineStyle: { color: isDark ? '#2A4773' : '#0F254A' } },
+        axisLabel: { fontFamily: 'IBM Plex Mono', fontSize: 10, color: isDark ? '#E3EEFF' : '#0F254A' },
       },
       series: [
         {
           type: 'bar',
           data: entries.map(([, v]) => v),
-          itemStyle: { color: isDark ? '#F2DC00' : '#262624' },
-          emphasis: { itemStyle: { color: isDark ? '#FFF700' : '#C9B600' } },
+          itemStyle: { color: isDark ? '#2B6CF0' : '#1657D7' },
+          emphasis: { itemStyle: { color: isDark ? '#B7D7FE' : '#0F254A' } },
           barMaxWidth: 18,
         },
       ],
@@ -137,22 +137,22 @@ export default function Overview() {
   const riskDistOption = useMemo<EChartsOption>(() => {
     const dist = overview?.risk_distribution || {}
     const rows = [
-      { name: 'NORMAL', value: dist.normal || 0, itemStyle: { color: isDark ? '#3A3A35' : '#D7D6CF' } },
-      { name: 'LOW', value: dist.low || 0, itemStyle: { color: '#E8D458' } },
+      { name: 'NORMAL', value: dist.normal || 0, itemStyle: { color: isDark ? '#243F69' : '#CEDDF2' } },
+      { name: 'LOW', value: dist.low || 0, itemStyle: { color: '#1657D7' } },
       { name: 'SUSPICIOUS', value: dist.suspicious || 0, itemStyle: { color: '#B54708' } },
-      { name: 'HIGH RISK', value: dist.high_risk || 0, itemStyle: { color: isDark ? '#E05252' : '#A62626' } },
-      { name: 'ISOLATED', value: dist.isolated || 0, itemStyle: { color: '#1F6E43' } },
+      { name: 'HIGH RISK', value: dist.high_risk || 0, itemStyle: { color: isDark ? '#F04438' : '#B42318' } },
+      { name: 'ISOLATED', value: dist.isolated || 0, itemStyle: { color: '#067647' } },
     ]
     return {
       animation: false,
-      tooltip: { trigger: 'item', backgroundColor: '#171716', textStyle: { color: '#fff', fontFamily: 'IBM Plex Mono', fontSize: 11 } },
-      legend: { bottom: 0, textStyle: { fontFamily: 'IBM Plex Mono', fontSize: 10, color: isDark ? '#A5A49B' : '#51514F' } },
+      tooltip: { trigger: 'item', backgroundColor: '#0F254A', textStyle: { color: '#fff', fontFamily: 'IBM Plex Mono', fontSize: 11 } },
+      legend: { bottom: 0, textStyle: { fontFamily: 'IBM Plex Mono', fontSize: 10, color: isDark ? '#B7D7FE' : '#3E5775' } },
       series: [
         {
           type: 'pie',
           radius: ['46%', '72%'],
           center: ['50%', '44%'],
-          itemStyle: { borderColor: isDark ? '#1A1A18' : '#FFFFFF', borderWidth: 1.5 },
+          itemStyle: { borderColor: isDark ? '#0E1F3B' : '#FFFFFF', borderWidth: 1.5 },
           label: { show: false },
           data: rows,
         },
@@ -162,10 +162,10 @@ export default function Overview() {
 
   const scoreColor =
     (overview?.security_score ?? 100) >= 80
-      ? 'text-[#F2DC00]'
+      ? 'text-[#B7D7FE]'
       : (overview?.security_score ?? 100) >= 55
-        ? 'text-[#F5C542]'
-        : 'text-[#FF7A7A]'
+        ? 'text-[#FDE047]'
+        : 'text-[#FDA29B]'
 
   return (
     <div className="max-w-[1600px] mx-auto space-y-5">
@@ -207,34 +207,34 @@ export default function Overview() {
       />
 
       {isError && (
-        <div className="p-4 border-2 border-[#D49A9A] bg-white text-xs font-mono-tech text-[#A62626]">
+        <div className="p-4 border-2 border-[#FDA29B] bg-white text-xs font-mono-tech text-[#B42318]">
           Failed to reach backend API. Verify FastAPI is running on port 8000 (cold starts may take a few seconds).
         </div>
       )}
 
       {/* Top KPI Row */}
       <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-3">
-        <div className="bg-[#161614] text-white border border-[#161614] border-t-[3px] border-t-[#F2DC00] p-4 flex flex-col justify-between shadow-panel">
-          <div className="font-mono-tech text-[10px] font-semibold uppercase tracking-wider text-[#B8B7AF]">
+        <div className="bg-[#0F254A] text-white border border-[#0F254A] border-t-[3px] border-t-[#1657D7] p-4 flex flex-col justify-between shadow-panel">
+          <div className="font-mono-tech text-[10px] font-semibold uppercase tracking-wider text-[#E3EEFF]">
             SECURITY SCORE
           </div>
           <div className={`font-display text-4xl font-bold leading-none mt-2 ${scoreColor}`}>
             {isLoading ? '—' : overview?.security_score.toFixed(0)}
-            <span className="text-sm font-mono-tech font-medium text-[#8F8E86]">/100</span>
+            <span className="text-sm font-mono-tech font-medium text-[#B7D7FE]">/100</span>
           </div>
-          <div className="font-mono-tech text-[10px] mt-2 text-[#E5E4DD]">
+          <div className="font-mono-tech text-[10px] mt-2 text-[#E3EEFF]">
             HEALTH: {overview?.network_health || '—'}
           </div>
         </div>
 
-        <div className="bg-[#FFFFFF] text-[#171716] border border-[#D7D6CF] border-t-[3px] border-t-[#A62626] p-4 flex flex-col justify-between shadow-panel">
-          <div className="font-mono-tech text-[10px] uppercase tracking-wider text-[#5B5B56] font-semibold">
+        <div className="bg-[#FFFFFF] text-[#0F254A] border border-[#CEDDF2] border-t-[3px] border-t-[#B42318] p-4 flex flex-col justify-between shadow-panel">
+          <div className="font-mono-tech text-[10px] uppercase tracking-wider text-[#3E5775] font-semibold">
             CRITICAL INCIDENTS
           </div>
-          <div className="font-display text-4xl font-bold leading-none mt-2 text-[#A62626]">
+          <div className="font-display text-4xl font-bold leading-none mt-2 text-[#B42318]">
             {isLoading ? '—' : overview?.critical_incidents ?? 0}
           </div>
-          <div className="font-mono-tech text-[10px] mt-2 text-[#6A6A63]">
+          <div className="font-mono-tech text-[10px] mt-2 text-[#3E5775]">
             OPEN: {overview?.open_incidents ?? 0} TOTAL
           </div>
         </div>
@@ -245,28 +245,28 @@ export default function Overview() {
           { label: 'DETECTED THREATS', value: overview?.total_threats ?? 0, sub: 'HYBRID FUSION HITS' },
           { label: 'TRAFFIC VOLUME', value: formatBytes(overview?.total_bytes ?? 0), sub: `${overview?.total_events ?? 0} EVENTS` },
         ].map((kpi) => (
-          <div key={kpi.label} className="bg-white border border-[#D7D6CF] p-4 flex flex-col justify-between shadow-panel">
-            <div className="font-mono-tech text-[10px] uppercase tracking-wider text-[#6A6A63] font-semibold">
+          <div key={kpi.label} className="bg-white border border-[#CEDDF2] p-4 flex flex-col justify-between shadow-panel">
+            <div className="font-mono-tech text-[10px] uppercase tracking-wider text-[#3E5775] font-semibold">
               {kpi.label}
             </div>
-            <div className="font-display text-3xl font-bold leading-none mt-2 text-[#171716]">
+            <div className="font-display text-3xl font-bold leading-none mt-2 text-[#0F254A]">
               {isLoading ? '—' : kpi.value}
             </div>
-            <div className="font-mono-tech text-[10px] mt-2 text-[#787770]">{kpi.sub}</div>
+            <div className="font-mono-tech text-[10px] mt-2 text-[#5A7391]">{kpi.sub}</div>
           </div>
         ))}
       </div>
 
       {/* Directional Traffic Bar */}
-      <div className="grid grid-cols-1 md:grid-cols-3 border border-[#D7D6CF] bg-white divide-y md:divide-y-0 md:divide-x divide-[#D7D6CF] shadow-panel">
+      <div className="grid grid-cols-1 md:grid-cols-3 border border-[#CEDDF2] bg-white divide-y md:divide-y-0 md:divide-x divide-[#CEDDF2] shadow-panel">
         {[
           { k: 'INBOUND TRAFFIC', v: formatBytes(overview?.inbound_bytes ?? 0) },
           { k: 'OUTBOUND TRAFFIC', v: formatBytes(overview?.outbound_bytes ?? 0) },
           { k: 'INTERNAL EAST-WEST', v: formatBytes(overview?.internal_bytes ?? 0) },
         ].map((item) => (
           <div key={item.k} className="px-4 py-2.5 flex items-center justify-between font-mono-tech text-xs">
-            <span className="text-[#6A6A63] text-[10px] uppercase font-semibold">{item.k}</span>
-            <span className="font-bold text-[#171716]">{item.v}</span>
+            <span className="text-[#3E5775] text-[10px] uppercase font-semibold">{item.k}</span>
+            <span className="font-bold text-[#0F254A]">{item.v}</span>
           </div>
         ))}
       </div>
@@ -347,7 +347,7 @@ export default function Overview() {
             ) : (
               <table className="w-full text-left border-collapse">
                 <thead>
-                  <tr className="bg-[#F8F7F4] border-b border-[#D7D6CF] font-mono-tech text-[10px] uppercase text-[#64635D]">
+                  <tr className="bg-[#E2EAF5] border-b border-[#CEDDF2] font-mono-tech text-[10px] uppercase text-[#3E5775]">
                     <th className="py-2 px-3">EVENT ID</th>
                     <th className="py-2 px-3">TIME</th>
                     <th className="py-2 px-3">SOURCE → TARGET</th>
@@ -356,13 +356,13 @@ export default function Overview() {
                     <th className="py-2 px-3 text-right">RISK</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#E5E4DD] font-mono-tech text-[11px]">
+                <tbody className="divide-y divide-[#E2EAF5] font-mono-tech text-[11px]">
                   {overview.recent_events.map((ev) => {
                     const st = severityStyle(ev.severity)
                     return (
-                      <tr key={ev.id} className="hover:bg-[#F2DC00]/15">
-                        <td className="py-2 px-3 font-bold text-[#171716]">{ev.event_uid}</td>
-                        <td className="py-2 px-3 text-[#64635D]">{formatTime(ev.timestamp)}</td>
+                      <tr key={ev.id} className="hover:bg-[#1657D7]/15">
+                        <td className="py-2 px-3 font-bold text-[#0F254A]">{ev.event_uid}</td>
+                        <td className="py-2 px-3 text-[#3E5775]">{formatTime(ev.timestamp)}</td>
                         <td className="py-2 px-3">
                           {ev.src_ip} → {ev.dst_ip}
                         </td>
@@ -382,23 +382,23 @@ export default function Overview() {
       </div>
 
       {/* Innovation quick strip */}
-      <div className="bg-[#171716] text-white border border-[#D7D6CF] p-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="bg-[#0F254A] text-white border border-[#CEDDF2] p-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="flex items-start gap-3">
-          <div className="p-2 bg-[#F2DC00] text-[#171716] shrink-0">
+          <div className="p-2 bg-[#1657D7] text-white shrink-0">
             <ShieldAlert className="w-4 h-4" />
           </div>
           <div>
-            <div className="font-mono-tech text-[10px] text-[#F2DC00] uppercase tracking-widest">
+            <div className="font-mono-tech text-[10px] text-[#1657D7] uppercase tracking-widest">
               DEMO WORKFLOW // THE COMPROMISED DEVICE
             </div>
-            <div className="text-xs text-[#E5E4DD] mt-0.5">
+            <div className="text-xs text-[#E3EEFF] mt-0.5">
               12 virtual hosts → Port Scan attack → Rule + Isolation Forest + Random Forest fusion → Incident creation → AI Assistant explanation → One-click simulated isolation.
             </div>
           </div>
         </div>
         <div className="flex items-center gap-2 shrink-0">
           <Link to="/network-map">
-            <Button variant="outline" size="sm" className="bg-transparent text-white border-white hover:bg-[#F2DC00] hover:text-[#171716]">
+            <Button variant="outline" size="sm" className="bg-transparent text-white border-white hover:bg-[#1657D7] hover:text-[#0F254A]">
               Topology
             </Button>
           </Link>

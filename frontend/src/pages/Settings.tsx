@@ -54,7 +54,7 @@ export default function Settings() {
         <PanelHeader index="A" title="Configurable Detection Rules" subtitle="Synced immediately with the hybrid detection engine" dark />
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse font-mono-tech text-[11px]">
-            <thead className="bg-[#F8F7F4] border-b border-[#D7D6CF] text-[10px]">
+            <thead className="bg-[#E2EAF5] border-b border-[#CEDDF2] text-[10px]">
               <tr>
                 <th className="py-2 px-3">ID</th>
                 <th className="py-2 px-3">RULE NAME</th>
@@ -65,13 +65,13 @@ export default function Settings() {
                 <th className="py-2 px-3 text-right">ENABLED</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#E5E4DD]">
+            <tbody className="divide-y divide-[#E2EAF5]">
               {(rules || []).map((r) => (
-                <tr key={r.rule_id} className="hover:bg-[#F8F7F4]">
+                <tr key={r.rule_id} className="hover:bg-[#E2EAF5]">
                   <td className="py-2.5 px-3 font-bold">{r.rule_id}</td>
                   <td className="py-2.5 px-3 font-sans font-semibold text-xs">{r.name}</td>
                   <td className="py-2.5 px-3">{r.category}</td>
-                  <td className="py-2.5 px-3 text-[#64635D]">{r.metric} {r.operator}</td>
+                  <td className="py-2.5 px-3 text-[#3E5775]">{r.metric} {r.operator}</td>
                   <td className="py-2.5 px-3">
                     <input
                       type="number"
@@ -83,18 +83,18 @@ export default function Settings() {
                           updateRule.mutate({ rule_id: r.rule_id, patch: { threshold: val } })
                         }
                       }}
-                      className="w-24 h-7 px-2 border border-[#D7D6CF] bg-white font-mono-tech text-xs"
+                      className="w-24 h-7 px-2 border border-[#CEDDF2] bg-white font-mono-tech text-xs"
                     />
                   </td>
                   <td className="py-2.5 px-3">
-                    <Badge className="bg-white text-[#171716] border-[#171716]">{r.severity.toUpperCase()}</Badge>
+                    <Badge className="bg-white text-[#0F254A] border-[#0F254A]">{r.severity.toUpperCase()}</Badge>
                   </td>
                   <td className="py-2.5 px-3 text-right">
                     <input
                       type="checkbox"
                       checked={r.enabled}
                       onChange={(e) => updateRule.mutate({ rule_id: r.rule_id, patch: { enabled: e.target.checked } })}
-                      className="accent-[#171716] w-4 h-4 cursor-pointer"
+                      className="accent-[#1657D7] w-4 h-4 cursor-pointer"
                     />
                   </td>
                 </tr>
@@ -118,9 +118,9 @@ export default function Settings() {
               ['LIVE BLOCKING POLICY', 'RECOMMENDATION-ONLY BY DEFAULT'],
               ['BOUNDED QUEUE', `${status?.pipeline_queue_size ?? 0} / ${status?.pipeline_queue_max ?? 2000}`],
             ].map(([k, v]) => (
-              <div key={k} className="flex justify-between py-1.5 border-b border-[#E5E4DD]">
-                <span className="text-[#64635D]">{k}</span>
-                <span className="font-bold text-[#171716]">{v}</span>
+              <div key={k} className="flex justify-between py-1.5 border-b border-[#CEDDF2]">
+                <span className="text-[#3E5775]">{k}</span>
+                <span className="font-bold text-[#0F254A]">{v}</span>
               </div>
             ))}
           </div>
@@ -128,14 +128,14 @@ export default function Settings() {
 
         <Panel>
           <PanelHeader index="C" title="System Audit Logs" />
-          <div className="max-h-72 overflow-y-auto divide-y divide-[#E5E4DD]">
+          <div className="max-h-72 overflow-y-auto divide-y divide-[#E2EAF5]">
             {(auditLogs || []).map((a) => (
               <div key={a.id} className="px-3 py-2 font-mono-tech text-[10px] flex items-center justify-between gap-2">
                 <div className="min-w-0">
-                  <span className="font-bold text-[#171716]">{a.action}</span>
-                  <span className="text-[#64635D] ml-2 truncate">{a.target || ''}</span>
+                  <span className="font-bold text-[#0F254A]">{a.action}</span>
+                  <span className="text-[#3E5775] ml-2 truncate">{a.target || ''}</span>
                 </div>
-                <div className="text-[#64635D] shrink-0">{formatDateTime(a.timestamp)}</div>
+                <div className="text-[#3E5775] shrink-0">{formatDateTime(a.timestamp)}</div>
               </div>
             ))}
           </div>

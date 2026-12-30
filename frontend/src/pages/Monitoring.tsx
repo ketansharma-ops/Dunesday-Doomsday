@@ -130,17 +130,17 @@ export default function Monitoring() {
     const entries = Object.entries(traffic?.protocols || {})
     return {
       animation: false,
-      tooltip: { trigger: 'item', backgroundColor: '#171716', textStyle: { color: '#fff', fontFamily: 'IBM Plex Mono', fontSize: 11 } },
+      tooltip: { trigger: 'item', backgroundColor: '#0F254A', textStyle: { color: '#fff', fontFamily: 'IBM Plex Mono', fontSize: 11 } },
       series: [
         {
           type: 'pie',
           radius: ['42%', '72%'],
-          itemStyle: { borderColor: isDark ? '#1A1A18' : '#FFFFFF', borderWidth: 1.5 },
-          label: { fontFamily: 'IBM Plex Mono', fontSize: 10, color: isDark ? '#EFEEE9' : '#171716' },
+          itemStyle: { borderColor: isDark ? '#0E1F3B' : '#FFFFFF', borderWidth: 1.5 },
+          label: { fontFamily: 'IBM Plex Mono', fontSize: 10, color: isDark ? '#E3EEFF' : '#0F254A' },
           data: entries.map(([name, value], idx) => ({
             name,
             value,
-            itemStyle: { color: (isDark ? ['#F2DC00', '#A5A49B', '#4A4A43', '#2C2C28'] : ['#171716', '#E8D458', '#64635D', '#E5E4DD'])[idx % 4] },
+            itemStyle: { color: (isDark ? ['#1657D7', '#B7D7FE', '#4A4A43', '#2C2C28'] : ['#0F254A', '#1657D7', '#3E5775', '#CEDDF2'])[idx % 4] },
           })),
         },
       ],
@@ -152,12 +152,12 @@ export default function Monitoring() {
     return {
       animation: false,
       grid: { top: 20, right: 16, bottom: 26, left: 42 },
-      tooltip: { trigger: 'axis', backgroundColor: '#171716', textStyle: { color: '#fff', fontFamily: 'IBM Plex Mono', fontSize: 11 } },
-      xAxis: { type: 'category', data: tl.map((t) => t.time), axisLabel: { fontFamily: 'IBM Plex Mono', fontSize: 10, color: isDark ? '#A5A49B' : '#64635D' } },
-      yAxis: { type: 'value', splitLine: { lineStyle: { color: isDark ? '#2E2E2A' : '#E5E4DD', type: 'dashed' } }, axisLabel: { fontFamily: 'IBM Plex Mono', fontSize: 10, color: isDark ? '#A5A49B' : '#64635D' } },
+      tooltip: { trigger: 'axis', backgroundColor: '#0F254A', textStyle: { color: '#fff', fontFamily: 'IBM Plex Mono', fontSize: 11 } },
+      xAxis: { type: 'category', data: tl.map((t) => t.time), axisLabel: { fontFamily: 'IBM Plex Mono', fontSize: 10, color: isDark ? '#B7D7FE' : '#3E5775' } },
+      yAxis: { type: 'value', splitLine: { lineStyle: { color: isDark ? '#1D375E' : '#CEDDF2', type: 'dashed' } }, axisLabel: { fontFamily: 'IBM Plex Mono', fontSize: 10, color: isDark ? '#B7D7FE' : '#3E5775' } },
       series: [
-        { name: 'Packets', type: 'bar', data: tl.map((t) => t.packets), itemStyle: { color: isDark ? '#A5A49B' : '#171716' }, barMaxWidth: 14 },
-        { name: 'Suspicious', type: 'bar', data: tl.map((t) => t.suspicious), itemStyle: { color: '#F2DC00', borderColor: isDark ? '#F2DC00' : '#171716', borderWidth: 1 }, barMaxWidth: 14 },
+        { name: 'Packets', type: 'bar', data: tl.map((t) => t.packets), itemStyle: { color: isDark ? '#B7D7FE' : '#0F254A' }, barMaxWidth: 14 },
+        { name: 'Suspicious', type: 'bar', data: tl.map((t) => t.suspicious), itemStyle: { color: '#1657D7', borderColor: isDark ? '#1657D7' : '#0F254A', borderWidth: 1 }, barMaxWidth: 14 },
       ],
     }
   }, [traffic, isDark])
@@ -188,20 +188,20 @@ export default function Monitoring() {
       />
 
       {notice && (
-        <div className="p-3 bg-[#FAF5C2] border border-[#DCD276] text-[#3F3800] font-mono-tech text-xs font-semibold text-[#171716] flex items-center justify-between">
+        <div className="p-3 bg-[#DBECFE] border border-[#B7D7FE] text-[#1657D7] font-mono-tech text-xs font-semibold text-[#0F254A] flex items-center justify-between">
           <span>{notice}</span>
           <button onClick={() => setNotice(null)} className="underline text-[10px] cursor-pointer">DISMISS</button>
         </div>
       )}
 
       {(!ifaceResp?.available || status?.last_error) && (
-        <div className="p-3 bg-white border border-[#E6CE82] flex items-start gap-2.5 text-xs">
-          <AlertTriangle className="w-4 h-4 text-[#9A6700] shrink-0 mt-0.5" />
+        <div className="p-3 bg-white border border-[#FCD34D] flex items-start gap-2.5 text-xs">
+          <AlertTriangle className="w-4 h-4 text-[#1657D7] shrink-0 mt-0.5" />
           <div>
-            <div className="font-mono-tech font-bold text-[#9A6700] uppercase text-[10px]">
+            <div className="font-mono-tech font-bold text-[#1657D7] uppercase text-[10px]">
               LIVE CAPTURE DIAGNOSTIC
             </div>
-            <p className="text-[#64635D] mt-0.5">
+            <p className="text-[#3E5775] mt-0.5">
               {status?.last_error || ifaceResp?.note || 'Raw packet capture may require Npcap (Windows) or elevated permissions. Simulation Mode feeds the exact same detection pipeline.'}
             </p>
           </div>
@@ -211,7 +211,7 @@ export default function Monitoring() {
       {/* Collector control strip */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-3">
         <Panel className="p-3 md:col-span-2">
-          <div className="font-mono-tech text-[10px] uppercase text-[#64635D] mb-1.5 font-semibold">
+          <div className="font-mono-tech text-[10px] uppercase text-[#3E5775] mb-1.5 font-semibold">
             NETWORK INTERFACE (SCAPY)
           </div>
           <SelectNative
@@ -228,18 +228,18 @@ export default function Monitoring() {
           </SelectNative>
         </Panel>
         <Panel className="p-3 flex flex-col justify-between">
-          <div className="font-mono-tech text-[10px] uppercase text-[#64635D] font-semibold">PIPELINE PROCESSED</div>
+          <div className="font-mono-tech text-[10px] uppercase text-[#3E5775] font-semibold">PIPELINE PROCESSED</div>
           <div className="font-display text-2xl font-bold">{status?.pipeline.processed ?? 0}</div>
-          <div className="font-mono-tech text-[10px] text-[#64635D]">
+          <div className="font-mono-tech text-[10px] text-[#3E5775]">
             DROPPED: {status?.pipeline.dropped ?? 0} | Q: {status?.pipeline.queue_size ?? 0}
           </div>
         </Panel>
-        <Panel className="p-3 flex flex-col justify-between bg-[#171716] text-white">
-          <div className="font-mono-tech text-[10px] uppercase text-[#E5E4DD] font-semibold">ACTIVE COLLECTOR</div>
-          <div className="font-display text-xl font-bold text-[#F2DC00] uppercase">
+        <Panel className="p-3 flex flex-col justify-between bg-[#0F254A] text-white">
+          <div className="font-mono-tech text-[10px] uppercase text-[#E3EEFF] font-semibold">ACTIVE COLLECTOR</div>
+          <div className="font-display text-xl font-bold text-[#1657D7] uppercase">
             {status?.live_running ? 'LIVE SCAPY' : status?.simulation.is_running ? 'SIMULATOR' : 'STANDBY'}
           </div>
-          <div className="font-mono-tech text-[10px] text-[#E5E4DD]">
+          <div className="font-mono-tech text-[10px] text-[#E3EEFF]">
             LIVE PKTS: {status?.captured_count ?? 0} | SIM: {status?.simulation.total_generated ?? 0}
           </div>
         </Panel>
@@ -294,7 +294,7 @@ export default function Monitoring() {
         />
 
         {/* Filter bar */}
-        <div className="p-3 bg-[#F8F7F4] border-b border-[#D7D6CF] flex flex-wrap items-center gap-2">
+        <div className="p-3 bg-[#E2EAF5] border-b border-[#CEDDF2] flex flex-wrap items-center gap-2">
           <Input
             placeholder="Filter by IP..."
             value={ipFilter}
@@ -323,14 +323,14 @@ export default function Monitoring() {
               type="checkbox"
               checked={suspiciousOnly}
               onChange={(e) => { setSuspiciousOnly(e.target.checked); setPage(1) }}
-              className="accent-[#171716]"
+              className="accent-[#1657D7]"
             />
             SUSPICIOUS ONLY
           </label>
         </div>
 
         {/* Sticky header */}
-        <div className="grid grid-cols-12 px-3 py-2 bg-[#171716] text-white font-mono-tech text-[10px] uppercase">
+        <div className="grid grid-cols-12 px-3 py-2 bg-[#0F254A] text-white font-mono-tech text-[10px] uppercase">
           <div className="col-span-2">TIME</div>
           <div className="col-span-2">SOURCE</div>
           <div className="col-span-2">DESTINATION</div>
@@ -342,7 +342,7 @@ export default function Monitoring() {
         </div>
 
         {isLoading ? (
-          <div className="p-8 text-center font-mono-tech text-xs text-[#64635D]">Loading network events...</div>
+          <div className="p-8 text-center font-mono-tech text-xs text-[#3E5775]">Loading network events...</div>
         ) : rows.length === 0 ? (
           <div className="p-6">
             <EmptyState
@@ -366,11 +366,11 @@ export default function Monitoring() {
                       height: `${vRow.size}px`,
                       transform: `translateY(${vRow.start}px)`,
                     }}
-                    className={`grid grid-cols-12 items-center px-3 border-b border-[#E5E4DD] font-mono-tech text-[11px] ${
-                      ev.is_suspicious ? 'bg-[#F2DC00]/25' : vRow.index % 2 === 0 ? 'bg-white' : 'bg-[#F8F7F4]/50'
+                    className={`grid grid-cols-12 items-center px-3 border-b border-[#CEDDF2] font-mono-tech text-[11px] ${
+                      ev.is_suspicious ? 'bg-[#1657D7]/25' : vRow.index % 2 === 0 ? 'bg-white' : 'bg-[#E2EAF5]/60'
                     }`}
                   >
-                    <div className="col-span-2 text-[#64635D]">{formatTime(ev.timestamp)}</div>
+                    <div className="col-span-2 text-[#3E5775]">{formatTime(ev.timestamp)}</div>
                     <div className="col-span-2 truncate font-medium">
                       {ev.src_ip}:{ev.src_port}
                     </div>
@@ -378,14 +378,14 @@ export default function Monitoring() {
                       {ev.dst_ip}:{ev.dst_port}
                     </div>
                     <div className="col-span-1 font-bold">{ev.protocol}</div>
-                    <div className="col-span-1 text-[#64635D]">{ev.tcp_flags || '—'}</div>
+                    <div className="col-span-1 text-[#3E5775]">{ev.tcp_flags || '—'}</div>
                     <div className="col-span-1 text-right">{ev.packet_size} B</div>
                     <div className="col-span-1 text-center uppercase text-[10px]">{ev.mode === 'simulation' ? 'SIM' : 'LIVE'}</div>
                     <div className="col-span-2 text-right">
                       {ev.is_suspicious ? (
-                        <Badge className="bg-[#FBEAEA] text-[#8F1D1D] border-[#E2B4B4]">SUSPICIOUS</Badge>
+                        <Badge className="bg-[#FEE4E2] text-[#912018] border-[#FDA29B]">SUSPICIOUS</Badge>
                       ) : (
-                        <Badge className="bg-[#E5E4DD] text-[#171716] border-[#64635D]">NORMAL</Badge>
+                        <Badge className="bg-[#CEDDF2] text-[#0F254A] border-[#3E5775]">NORMAL</Badge>
                       )}
                     </div>
                   </div>

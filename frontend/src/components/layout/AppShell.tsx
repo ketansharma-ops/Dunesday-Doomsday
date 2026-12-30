@@ -77,39 +77,39 @@ export function AppShell() {
   const healthOk = status !== undefined
 
   return (
-    <div className="flex h-screen overflow-hidden bg-swiss-grid text-[#171716]">
+    <div className="flex h-screen overflow-hidden bg-swiss-grid text-[#0F254A]">
       {/* Mobile overlay */}
       {sidebarOpen && (
         <div
-          className="fixed inset-0 z-30 bg-[#171717]/60 lg:hidden"
+          className="fixed inset-0 z-30 bg-[#0A1A36]/75 lg:hidden"
           onClick={() => setSidebarOpen(false)}
         />
       )}
 
-      {/* Persistent Left Industrial Sidebar */}
+      {/* Persistent Navy Blue Sidebar */}
       <aside
         className={cn(
-          'fixed lg:static inset-y-0 left-0 z-40 w-[238px] shrink-0 flex flex-col bg-[#161614] text-white border-r border-[#262624] transition-transform duration-150',
+          'fixed lg:static inset-y-0 left-0 z-40 w-[238px] shrink-0 flex flex-col bg-[#0F254A] text-white border-r border-[#1B355F] transition-transform duration-150',
           sidebarOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'
         )}
       >
-        {/* Brand lockup */}
-        <div className="h-14 px-4 flex items-center justify-between border-b border-[#2A2A27]">
+        {/* Brand lockup — directly inspired by Slide 1 */}
+        <div className="h-14 px-4 flex items-center justify-between border-b border-[#1E3B69]">
           <div className="flex items-center gap-2.5">
-            <div className="w-7 h-7 bg-[#F2DC00] text-[#161614] flex items-center justify-center font-display font-bold text-sm">
+            <div className="w-7 h-7 bg-[#1657D7] text-white flex items-center justify-center font-display font-bold text-sm">
               D
             </div>
             <div>
               <div className="font-display font-bold text-sm tracking-wider leading-none text-white">
                 DOOMSDAY
               </div>
-              <div className="font-mono-tech text-[9px] text-[#B8B6A8] tracking-widest mt-0.5">
+              <div className="font-mono-tech text-[9px] text-[#B7D7FE] tracking-widest mt-0.5">
                 SOC // v1.0
               </div>
             </div>
           </div>
           <button
-            className="lg:hidden text-white p-1"
+            className="lg:hidden text-[#E3EEFF] p-1"
             onClick={() => setSidebarOpen(false)}
             aria-label="Close navigation"
           >
@@ -129,8 +129,8 @@ export function AppShell() {
                 cn(
                   'group flex items-center gap-2.5 px-2.5 py-2 text-xs font-medium border-l-[3px] transition-colors',
                   isActive
-                    ? 'bg-[#252522] text-white border-l-[#F2DC00] font-semibold'
-                    : 'text-[#B8B7AF] border-l-transparent hover:bg-[#20201E] hover:text-white'
+                    ? 'bg-[#1657D7] text-white border-l-[#B7D7FE] font-semibold'
+                    : 'text-[#E3EEFF]/80 border-l-transparent hover:bg-[#193664] hover:text-white'
                 )
               }
             >
@@ -139,12 +139,12 @@ export function AppShell() {
                   <span
                     className={cn(
                       'font-mono-tech text-[10px] w-5 shrink-0',
-                      isActive ? 'text-[#F2DC00] font-bold' : 'text-[#6A6A63] group-hover:text-[#B8B7AF]'
+                      isActive ? 'text-[#B7D7FE] font-bold' : 'text-[#89A5CC] group-hover:text-[#B7D7FE]'
                     )}
                   >
                     {num}
                   </span>
-                  <Icon className={cn('w-3.5 h-3.5 shrink-0', isActive ? 'text-[#F2DC00]' : 'text-[#8F8E86] group-hover:text-white')} />
+                  <Icon className={cn('w-3.5 h-3.5 shrink-0', isActive ? 'text-white' : 'text-[#9CB7D9] group-hover:text-white')} />
                   <span className="truncate uppercase tracking-wide font-display text-[11px]">{label}</span>
                 </>
               )}
@@ -153,20 +153,20 @@ export function AppShell() {
         </nav>
 
         {/* Bottom system telemetry summary */}
-        <div className="p-3 border-t border-[#2A2A27] bg-halftone-dark space-y-1.5 font-mono-tech text-[10px]">
-          <div className="flex items-center justify-between text-[#B8B7AF]">
+        <div className="p-3 border-t border-[#1E3B69] bg-halftone-dark space-y-1.5 font-mono-tech text-[10px]">
+          <div className="flex items-center justify-between text-[#B7D7FE]">
             <span>ENGINE</span>
-            <span className={status?.ml_engine_loaded ? 'text-[#F2DC00]' : 'text-[#B8B7AF]'}>
+            <span className={status?.ml_engine_loaded ? 'text-white font-semibold' : 'text-[#B7D7FE]'}>
               {status ? `${status.models_trained}/${status.models_total} ML` : 'SYNCING'}
             </span>
           </div>
-          <div className="flex items-center justify-between text-[#B8B7AF]">
+          <div className="flex items-center justify-between text-[#B7D7FE]">
             <span>DATABASE</span>
-            <span className="uppercase text-[#E5E4DD]">{status?.database_dialect || '—'}</span>
+            <span className="uppercase text-white">{status?.database_dialect || '—'}</span>
           </div>
-          <div className="flex items-center justify-between text-[#B8B7AF]">
+          <div className="flex items-center justify-between text-[#B7D7FE]">
             <span>WS STREAM</span>
-            <span className={wsConnected ? 'text-[#5DBB87]' : 'text-[#E06C6C]'}>
+            <span className={wsConnected ? 'text-[#6EE7B7]' : 'text-[#FDA29B]'}>
               {wsConnected ? 'LIVE' : 'RETRY'}
             </span>
           </div>
@@ -176,19 +176,19 @@ export function AppShell() {
       {/* Main Content Area */}
       <div className="flex-1 flex flex-col min-w-0 overflow-hidden">
         {/* Global Application Header */}
-        <header className="h-14 shrink-0 bg-[#FFFFFF] border-b border-[#D7D6CF] px-4 flex items-center justify-between gap-3">
+        <header className="h-14 shrink-0 bg-[#FFFFFF] border-b border-[#CEDDF2] px-4 flex items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
             <button
-              className="lg:hidden p-1.5 border border-[#C4C3BC] hover:border-[#171716]"
+              className="lg:hidden p-1.5 border border-[#ACBED2] hover:border-[#1657D7]"
               onClick={() => setSidebarOpen(true)}
               aria-label="Open navigation"
             >
               <Menu className="w-4 h-4" />
             </button>
             <div className="hidden sm:flex items-center gap-2 font-mono-tech text-[11px] min-w-0">
-              <span className="font-bold tracking-widest text-[#171716] shrink-0">DOOMSDAY</span>
-              <span className="text-[#B8B7AF] hidden xl:inline shrink-0">//</span>
-              <span className="text-[#6A6A63] truncate hidden xl:inline">
+              <span className="font-bold tracking-widest text-[#0F254A] shrink-0">DOOMSDAY</span>
+              <span className="text-[#ACBED2] hidden xl:inline shrink-0">//</span>
+              <span className="text-[#3E5775] truncate hidden xl:inline">
                 SEE THE THREAT. UNDERSTAND THE ATTACK. CONTAIN THE DAMAGE.
               </span>
             </div>
@@ -200,10 +200,10 @@ export function AppShell() {
               className={cn(
                 'flex items-center gap-1.5 px-2.5 py-1 border font-mono-tech text-[10px] font-bold uppercase',
                 modeLabel === 'LIVE'
-                  ? 'bg-[#FBEAEA] text-[#8F1D1D] border-[#E2B4B4]'
+                  ? 'bg-[#FEE4E2] text-[#912018] border-[#FDA29B]'
                   : modeLabel === 'SIMULATION'
-                    ? 'bg-[#FAF5C2] text-[#4D4500] border-[#DCD276]'
-                    : 'bg-[#F8F7F4] text-[#5B5B56] border-[#D7D6CF]'
+                    ? 'bg-[#DBECFE] text-[#1657D7] border-[#B7D7FE]'
+                    : 'bg-[#E2EAF5] text-[#3E5775] border-[#CEDDF2]'
               )}
             >
               <Radio className="w-3 h-3" />
@@ -211,17 +211,17 @@ export function AppShell() {
             </div>
 
             {/* System Health */}
-            <div className="hidden sm:flex items-center gap-1.5 px-2.5 py-1 border border-[#D7D6CF] bg-[#F8F7F4] font-mono-tech text-[10px] font-semibold text-[#3F3F3B]">
-              <span className={cn('w-2 h-2 rounded-full', healthOk ? 'bg-[#1F6E43]' : statusLoading ? 'bg-[#9A6700]' : 'bg-[#A62626]')} />
+            <div className="hidden sm:flex items-center gap-1.5 px-2.5 py-1 border border-[#CEDDF2] bg-[#E2EAF5] font-mono-tech text-[10px] font-semibold text-[#0F254A]">
+              <span className={cn('w-2 h-2 rounded-full', healthOk ? 'bg-[#067647]' : statusLoading ? 'bg-[#B54708]' : 'bg-[#B42318]')} />
               <span>{healthOk ? 'API OK' : statusLoading ? 'SYNCING' : 'OFFLINE'}</span>
             </div>
 
             {/* Dark / Light Mode Toggle */}
             <button
               onClick={toggleTheme}
-              className="h-8 w-8 border border-[#C4C3BC] bg-[#FFFFFF] hover:border-[#171716] hover:bg-[#FAF5C2] text-[#171716] flex items-center justify-center cursor-pointer transition-colors"
+              className="h-8 w-8 border border-[#ACBED2] bg-[#FFFFFF] hover:border-[#1657D7] hover:bg-[#DBECFE] text-[#0F254A] flex items-center justify-center cursor-pointer transition-colors"
               aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-              title={theme === 'dark' ? 'Switch to Light Stone mode' : 'Switch to Dark Charcoal mode'}
+              title={theme === 'dark' ? 'Switch to Light Off-White mode' : 'Switch to Dark Navy mode'}
             >
               {theme === 'dark' ? <Sun className="w-3.5 h-3.5" /> : <Moon className="w-3.5 h-3.5" />}
             </button>
@@ -229,7 +229,7 @@ export function AppShell() {
             {/* How It Works / Help Guide trigger */}
             <button
               onClick={() => setHelpOpen(true)}
-              className="h-8 px-2.5 border border-[#171716] bg-[#FFFFFF] hover:bg-[#FAF5C2] text-[#171716] flex items-center gap-1.5 font-mono-tech text-[10px] font-bold uppercase cursor-pointer transition-colors"
+              className="h-8 px-2.5 border border-[#1657D7] bg-[#FFFFFF] hover:bg-[#1657D7] hover:text-white text-[#1657D7] flex items-center gap-1.5 font-mono-tech text-[10px] font-bold uppercase cursor-pointer transition-colors"
               aria-label="How this website works"
               title="How DOOMSDAY works — Feature Guide & FAQ"
             >
@@ -241,38 +241,38 @@ export function AppShell() {
             <div className="relative">
               <button
                 onClick={() => setNotifOpen((v) => !v)}
-                className="relative h-8 w-8 border border-[#C4C3BC] bg-[#FFFFFF] hover:border-[#171716] hover:bg-[#F8F7F4] flex items-center justify-center cursor-pointer transition-colors"
+                className="relative h-8 w-8 border border-[#ACBED2] bg-[#FFFFFF] hover:border-[#1657D7] hover:bg-[#DBECFE] text-[#0F254A] flex items-center justify-center cursor-pointer transition-colors"
                 aria-label="Notifications"
               >
-                <Bell className="w-3.5 h-3.5 text-[#171716]" />
+                <Bell className="w-3.5 h-3.5" />
                 {notifications.length > 0 && (
-                  <span className="absolute -top-1 -right-1 bg-[#A62626] text-white font-mono-tech text-[9px] font-bold px-1 leading-tight">
+                  <span className="absolute -top-1 -right-1 bg-[#B42318] text-white font-mono-tech text-[9px] font-bold px-1 leading-tight">
                     {notifications.length}
                   </span>
                 )}
               </button>
 
               {notifOpen && (
-                <div className="absolute right-0 mt-1.5 w-80 bg-[#FFFFFF] border border-[#171716] shadow-lg z-50">
-                  <div className="flex items-center justify-between px-3 py-2 bg-[#171716] text-white font-mono-tech text-[10px]">
+                <div className="absolute right-0 mt-1.5 w-80 bg-[#FFFFFF] border border-[#0F254A] shadow-lg z-50">
+                  <div className="flex items-center justify-between px-3 py-2 bg-[#0F254A] text-white font-mono-tech text-[10px]">
                     <span className="font-bold">LIVE ALERTS ({notifications.length})</span>
-                    <button onClick={clearNotifications} className="text-[#F2DC00] hover:underline cursor-pointer">
+                    <button onClick={clearNotifications} className="text-[#B7D7FE] hover:underline cursor-pointer">
                       CLEAR
                     </button>
                   </div>
-                  <div className="max-h-72 overflow-y-auto divide-y divide-[#E7E6DF]">
+                  <div className="max-h-72 overflow-y-auto divide-y divide-[#E2EAF5]">
                     {notifications.length === 0 ? (
-                      <div className="p-4 text-xs text-[#6A6A63] font-mono-tech text-center">
+                      <div className="p-4 text-xs text-[#3E5775] font-mono-tech text-center">
                         No live alerts received in this session.
                       </div>
                     ) : (
                       notifications.map((n) => (
-                        <div key={n.id} className="p-2.5 hover:bg-[#F8F7F4]">
+                        <div key={n.id} className="p-2.5 hover:bg-[#E2EAF5]">
                           <div className="flex items-center justify-between text-[10px] font-mono-tech">
-                            <span className="font-bold text-[#171716] truncate">{n.title}</span>
-                            <span className="text-[#787770] shrink-0 ml-2">{n.timestamp}</span>
+                            <span className="font-bold text-[#0F254A] truncate">{n.title}</span>
+                            <span className="text-[#5A7391] shrink-0 ml-2">{n.timestamp}</span>
                           </div>
-                          <div className="text-[11px] text-[#5B5B56] mt-0.5 truncate">{n.detail}</div>
+                          <div className="text-[11px] text-[#3E5775] mt-0.5 truncate">{n.detail}</div>
                         </div>
                       ))
                     )}
@@ -282,11 +282,11 @@ export function AppShell() {
             </div>
 
             {/* Analyst Role Badge */}
-            <div className="hidden md:flex items-center gap-2 pl-2 border-l border-[#D7D6CF] font-mono-tech text-[10px]">
-              <div className="w-6 h-6 bg-[#171716] text-[#F2DC00] font-bold flex items-center justify-center">
+            <div className="hidden md:flex items-center gap-2 pl-2 border-l border-[#CEDDF2] font-mono-tech text-[10px]">
+              <div className="w-6 h-6 bg-[#0F254A] text-white font-bold flex items-center justify-center">
                 SA
               </div>
-              <span className="font-semibold text-[#3F3F3B]">SOC-ADMIN</span>
+              <span className="font-semibold text-[#0F254A]">SOC-ADMIN</span>
             </div>
           </div>
         </header>
